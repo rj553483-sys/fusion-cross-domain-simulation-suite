@@ -77,7 +77,7 @@ python3 scripts/build_docs.py                 # Rebuild docs/*.pdf deliverables 
 - `data/master_system_verification.json` & `data/cross_domain_sweep_matrix.csv` — Deterministic solver-generated outputs (zero hard-coded rows or residuals)
 - `tests/test_validators.py` (12), `tests/test_shared_constants.py` (5), `tests/test_peer_benchmarks.py` (17), `tests/test_first_principles_pass2.py` (10) — **44/44 automated verification tests**
 - `scripts/generate_figures.py` — Deterministic vector SVG (`svg.hashsalt`, stripped timestamps) and 300-DPI PNG generator
-- `pyproject.toml` — Packaging metadata (v2.2.0, setuptools, Python >= 3.10, CI baseline 3.12)
+- `pyproject.toml` — Packaging metadata (v2.3.0, setuptools, Python >= 3.10, CI baseline 3.12)
 
 ## Artifact Policy & Licensing
 - **Generated binaries:** compiled `docs/*.pdf` deliverables and 300-DPI `figures/*_300dpi.png` figures are intentionally not tracked in git (see `.gitignore`). They are generated locally from source.
