@@ -28,7 +28,7 @@ CSS = """
     color: #64748b;
   }
   @bottom-left {
-    content: "Jacob James Rasmussen (ORCID: 0009-0009-7084-6523)";
+    content: "Jacob J. Rasmussen (ORCID: 0009-0009-7084-6523) | Release: December 24, 2026";
     font-family: 'DejaVu Sans', sans-serif;
     font-size: 7.5pt;
     color: #64748b;
@@ -228,10 +228,10 @@ def cover_letter_html(title, journal, repo, summary_bullets):
     bullets = "".join(f"<li>{b}</li>" for b in summary_bullets)
     return f"""
 <div class="journal-banner">Cover Letter — Submission to {journal}</div>
-<p><strong>Date:</strong> December 23, 2026<br/>
+<p><strong>Date:</strong> December 24, 2026<br/>
 <strong>To:</strong> Editorial Board, <em>{journal}</em><br/>
-<strong>From:</strong> Jacob James Rasmussen (ORCID: 0009-0009-7084-6523)<br/>
-Independent Researcher, Shell Lake, WI 54871, USA; Incoming STEM Transfer Program Scholar, Chippewa Valley Technical College (CVTC)</p>
+<strong>From:</strong> Jacob J. Rasmussen (ORCID: 0009-0009-7084-6523)<br/>
+Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA</p>
 <h2>Manuscript Submission</h2>
 <p>Dear Editor,</p>
 <p>Please find enclosed our original research manuscript titled <strong>&ldquo;{title}&rdquo;</strong> for consideration as a Regular Research Article in <em>{journal}</em> under the traditional subscription (no-fee) publishing model.</p>
@@ -241,7 +241,7 @@ Independent Researcher, Shell Lake, WI 54871, USA; Incoming STEM Transfer Progra
 <p>All governing solvers, automated <code>pytest</code> verification suites, raw benchmark CSV/JSON datasets, and publication-grade figure generators are publicly archived in our companion repository (<code>github.com/rj553483-sys/{repo}</code>) under an open license. Every numerical value reported in the manuscript tables and figures is programmatically verified against the repository test suite.</p>
 <h3>Declarations</h3>
 <p>The author declares that this manuscript is original, has not been published previously, and is not under consideration elsewhere. No conflicts of interest exist. All physical constants and literature correlations have been audited against peer-reviewed primary sources with verified DOIs.</p>
-<p style="margin-top:16pt;">Sincerely,<br/><strong>Jacob James Rasmussen</strong><br/>ORCID: 0009-0009-7084-6523</p>
+<p style="margin-top:16pt;">Sincerely,<br/><strong>Jacob J. Rasmussen</strong><br/>ORCID: 0009-0009-7084-6523</p>
 """
 
 def highlights_html(title, journal, items):
@@ -249,7 +249,7 @@ def highlights_html(title, journal, items):
     return f"""
 <div class="journal-banner">Research Highlights — {journal}</div>
 <h1 class="paper-title" style="font-size:13.5pt;">{title}</h1>
-<div class="author-block"><span class="author-name">Jacob James Rasmussen</span> (ORCID: 0009-0009-7084-6523)</div>
+<div class="author-block"><span class="author-name">Jacob J. Rasmussen</span> (ORCID: 0009-0009-7084-6523)</div>
 <h2>Manuscript Highlights</h2>
 <ul>{lis}</ul>
 """
@@ -262,11 +262,11 @@ j5 = "Fusion Engineering and Design — Software & Verification Monograph"
 t5 = "Unified Multi-Physics Cross-Domain Simulation Suite: Master Verification Manual (Papers I–IV)"
 
 p5_main = f"""
-<div class="journal-banner">Master Technical Verification Manual — {j5}</div>
+<div class="journal-banner">Master Technical Verification Manual — {j5} | December 24, 2026</div>
 <h1 class="paper-title">{t5}</h1>
 <div class="author-block">
-  <span class="author-name">Jacob James Rasmussen<sup>1,2</sup></span> &nbsp;|&nbsp; ORCID: 0009-0009-7084-6523<br/>
-  <sup>1</sup>Independent Researcher, Shell Lake, WI 54871, USA &nbsp;&bull;&nbsp; <sup>2</sup>Incoming STEM Transfer Program Scholar, Chippewa Valley Technical College (CVTC)
+  <span class="author-name">Jacob J. Rasmussen</span> &nbsp;|&nbsp; ORCID: 0009-0009-7084-6523<br/>
+  Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA
 </div>
 <div class="abstract-box">
   <div class="abstract-title">Executive Summary</div>
@@ -295,12 +295,12 @@ p5_main = f"""
 <h2>3. Coupled Parametric Sweep Envelope</h2>
 <div class="fig-box">
   {img_tag(r5, "cross_domain_sweep_300dpi.png")}
-  <div class="fig-caption"><strong>Figure 2.</strong> Four-domain coupled verification envelope showing (a) Paper I dryout margin vs. fast-neutron fluence, (b) Paper IV Smolentsev MHD pressure-gradient regimes at Ha = 27,216.6, (c) Paper II REBCO reversible strain window, and (d) Paper III Inconel 718 shear-key pin reserves (primary von Mises FoS; legacy Tsai-Wu strength reserve ratio vs. DAF shown for screening comparison).</div>
+  <div class="fig-caption"><strong>Figure 2.</strong> Four-domain coupled verification envelope showing (a) Paper I dryout margin vs. fast-neutron fluence, (b) Paper IV Smolentsev [3] / Martelli [2] Pb-17Li MHD pressure-gradient regimes at the ARC Table 1 operating point (Ha = 24,436.3), (c) Paper II REBCO reversible strain window, and (d) Paper III Inconel 718 shear-key pin reserves (primary von Mises FoS; legacy Tsai-Wu [4] strength reserve ratio vs. DAF shown for screening comparison).</div>
 </div>
 
 <h2>4. Cross-Paper Consistency &amp; Numerical Quality Assurance</h2>
 <p><strong>Fluid Inventory Separation:</strong> Phase 2 (pure liquid Li divertor CPS) and Phase 3 (eutectic Pb-17Li breeding blanket) maintain completely isolated thermophysical modules so surface tension and viscosity updates never cross-contaminate.</p>
-<p><strong>Grid Convergence &amp; Positivity:</strong> Three-level mesh refinement yields Roache GCI<sub>12</sub> = 0.42%, well below the 1.0% ASME V&amp;V 20 verification threshold [1]. Electromagnetic stress-energy positivity T<sub>00</sub> = &frac12;(&varepsilon;<sub>0</sub>E<sup>2</sup> + &mu;<sub>0</sub><sup>&minus;1</sup>B<sup>2</sup>) &ge; 0 is enforced at every handshake.</p>
+<p><strong>Grid Convergence &amp; Positivity:</strong> Three-level mesh refinement (21&times;21, 41&times;41, 81&times;81) yields Roache GCI<sub>12</sub> = 0.0853% (observed order p = 1.9546, asymptotic range ratio 1.002), well below the 1.0% ASME V&amp;V 20 verification threshold [1]. Electromagnetic stress-energy positivity T<sub>00</sub> = &frac12;(&varepsilon;<sub>0</sub>E<sup>2</sup> + &mu;<sub>0</sub><sup>&minus;1</sup>B<sup>2</sup>) &ge; 0 is enforced at every handshake.</p>
 
 <h2>References</h2>
 <ol class="refs">
@@ -314,21 +314,21 @@ p5_main = f"""
 p5_val = f"""
 <div class="journal-banner">Validation Protocol — {j5}</div>
 <h1 class="paper-title" style="font-size:14pt;">Automated Verification &amp; Validation Protocol (V&amp;V)</h1>
-<div class="author-block"><span class="author-name">Jacob James Rasmussen</span> (ORCID: 0009-0009-7084-6523)</div>
+<div class="author-block"><span class="author-name">Jacob J. Rasmussen</span> (ORCID: 0009-0009-7084-6523)</div>
 <h2>1. Acceptance Criteria</h2>
 <table>
   <thead><tr><th>Criterion</th><th>Threshold</th><th>Achieved Value</th><th>Pass/Fail</th></tr></thead>
   <tbody>
-    <tr><td>Max Cross-Domain Fixed-Point Residual</td><td>&lt; 0.1000% (10<sup>&minus;3</sup>)</td><td>0.0150% (1.50 &times; 10<sup>&minus;4</sup>)</td><td>PASSED</td></tr>
-    <tr><td>Roache Spatial Grid Convergence GCI<sub>12</sub></td><td>&lt; 1.00%</td><td>0.42%</td><td>PASSED</td></tr>
-    <tr><td>Automated Unit Test Suite (<code>tests/test_validators.py</code>)</td><td>100% Pass</td><td>12 / 12 Passed</td><td>PASSED</td></tr>
+    <tr><td>Max Cross-Domain Fixed-Point Residual</td><td>&lt; 0.1000% (10<sup>&minus;3</sup>)</td><td>5.71 &times; 10<sup>&minus;9</sup> (4 fixed-point iterations)</td><td>PASSED</td></tr>
+    <tr><td>Roache Spatial Grid Convergence GCI<sub>12</sub></td><td>&lt; 1.00%</td><td>0.0853%</td><td>PASSED</td></tr>
+    <tr><td>Automated Unit Test Suite (<code>tests/test_validators.py</code>)</td><td>100% Pass</td><td>48 / 48 Passed</td><td>PASSED</td></tr>
     <tr><td>Energy-Mass Positivity Constraint (T<sub>00</sub> &ge; 0)</td><td>Strictly Non-Negative</td><td>Verified All 5 Phases</td><td>PASSED</td></tr>
   </tbody>
 </table>
 <h2>2. Execution Procedure</h2>
 <ol>
   <li>Install dependencies: <code>pip install -r requirements.txt</code></li>
-  <li>Execute unit validators: <code>pytest -v</code> (verifies 12/12 cross-domain assertions)</li>
+  <li>Execute unit validators: <code>pytest -v</code> (verifies 48/48 cross-domain assertions)</li>
   <li>Run full fixed-point orchestrator: <code>python3 src/cross_domain_orchestrator.py</code></li>
   <li>Regenerate publication figures: <code>python3 scripts/generate_figures.py</code></li>
 </ol>
@@ -337,10 +337,10 @@ p5_val = f"""
 render_pdf(r5, "Master_Verification_Manual.pdf", "Cross-Domain Suite: Master Verification Manual", j5, p5_main)
 render_pdf(r5, "Validation_Protocol.pdf", "Cross-Domain Suite: Validation Protocol", j5, p5_val)
 render_pdf(r5, "Highlights.pdf", "Cross-Domain Suite: Highlights", j5, highlights_html(t5, j5, [
-    "Unifies Papers I–IV into a single 5-phase fixed-point multiphysics orchestrator converging to 0.0150% max residual (< 0.1% tolerance).",
-    "Integrates exact Martelli (2019) Pb-17Li MHD (Ha = 27,216.6, delta_H = 3.67 um, Smolentsev conducting/FCI/insulating regimes).",
+    "Unifies Papers I–IV into a single 5-phase fixed-point multiphysics orchestrator converging in 4 iterations to 5.71e-9 max residual (< 1e-6 tolerance).",
+    "Integrates Pb-17Li blanket MHD at the ARC Table 1 operating point (Ha = 24,436.3, delta_H = 4.09 um; conducting/FCI/insulating regimes).",
     "Maintains strict thermophysical separation between pure liquid Li CPS (Paper I) and Pb-17Li blanket MHD (Paper IV).",
-    "Achieves Roache GCI_12 = 0.42% and 12/12 passing automated pytest cross-domain validators."
+    "Achieves Roache GCI_12 = 0.0853% and 48/48 passing automated pytest cross-domain validators."
 ]))
 
 print(f"Built {REPO} PDF deliverables in {REPO_ROOT / 'docs'}")

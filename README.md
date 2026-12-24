@@ -7,8 +7,8 @@
 [![CI](https://github.com/rj553483-sys/fusion-cross-domain-simulation-suite/actions/workflows/python-test.yml/badge.svg)](https://github.com/rj553483-sys/fusion-cross-domain-simulation-suite/actions/workflows/python-test.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610714.svg)](https://doi.org/10.5281/zenodo.25610714)
 
-**Author:** Jacob James Rasmussen (ORCID: `0009-0009-7084-6523`)
-**Affiliation:** Independent Researcher, Shell Lake, WI 54871, USA; Incoming STEM Transfer Program Scholar, Chippewa Valley Technical College (CVTC)
+**Author:** Jacob J. Rasmussen (ORCID: `0009-0009-7084-6523`)
+**Affiliation:** Jacob J. Rasmussen — Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA
 
 > [!NOTE]
 > **Scope & Status:** Tier 1 — Active Software Candidate (cross-domain 0D/1D/2D-equilibrium verification suite for Papers I–IV). **Validity boundary:** Coupled reduced-order 0D/1D multiphysics screening with a 2D finite-difference Solov'ev Grad-Shafranov equilibrium solver. It is **not** a 3D FEM/CFD/MHD simulation and makes no claim of experimental validation.
