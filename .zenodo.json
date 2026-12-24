@@ -1,0 +1,22 @@
+{
+  "title": "fusion-cross-domain-simulation-suite: Unified Multi-Physics Cross-Domain Fusion Simulation Suite (Papers I-IV)",
+  "description": "<p>Cross-domain 0D/1D fixed-point coupling and benchmark verification suite for four companion fusion engineering screening modules (Papers I-IV). Reduced-order models; not a 3D FEM/CFD/MHD simulation and no claim of experimental validation.</p>",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Rasmussen, Jacob James",
+      "affiliation": "Chippewa Valley Technical College (STEM Division)",
+      "orcid": "0009-0009-7084-6523"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "fusion energy",
+    "tokamak",
+    "multiphysics",
+    "verification",
+    "reduced-order model",
+    "reproducibility"
+  ],
+  "access_right": "open"
+}
