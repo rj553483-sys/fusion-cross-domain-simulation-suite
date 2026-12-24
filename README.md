@@ -5,7 +5,7 @@
 ![Tests](https://img.shields.io/badge/pytest-44%2F44%20passing-0f766e)
 ![ORCID](https://img.shields.io/badge/ORCID-0009--0009--7084--6523-475569)
 [![CI](https://github.com/rj553483-sys/fusion-cross-domain-simulation-suite/actions/workflows/python-test.yml/badge.svg)](https://github.com/rj553483-sys/fusion-cross-domain-simulation-suite/actions/workflows/python-test.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25604782.svg)](https://doi.org/10.5281/zenodo.25604782)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610714.svg)](https://doi.org/10.5281/zenodo.25610714)
 
 **Author:** Jacob James Rasmussen (ORCID: `0009-0009-7084-6523`)
 **Affiliation:** Independent Researcher, Shell Lake, WI 54871, USA; Incoming STEM Transfer Program Scholar, Chippewa Valley Technical College (CVTC)
@@ -82,4 +82,4 @@ python3 scripts/build_docs.py                 # Rebuild docs/*.pdf deliverables 
 ## Artifact Policy & Licensing
 - **Generated binaries:** compiled `docs/*.pdf` deliverables and 300-DPI `figures/*_300dpi.png` figures are intentionally not tracked in git (see `.gitignore`). They are generated locally from source.
 - **Licensing:** MIT for code (`LICENSE`); CC BY 4.0 for manuscript prose, tables and figures.
-- **Citation:** see `CITATION.cff` (ORCID `0009-0009-7084-6523`). Zenodo DOI: [`10.5281/zenodo.25604782`](https://doi.org/10.5281/zenodo.25604782) (concept DOI [`10.5281/zenodo.25604781`](https://doi.org/10.5281/zenodo.25604781)).
+- **Citation:** see `CITATION.cff` (ORCID `0009-0009-7084-6523`). Zenodo DOI: [`10.5281/zenodo.25610714`](https://doi.org/10.5281/zenodo.25610714) (concept DOI [`10.5281/zenodo.25604781`](https://doi.org/10.5281/zenodo.25604781)).
