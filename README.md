@@ -32,11 +32,16 @@ pip install -r requirements.txt
 pytest -v                                     # 12/12 cross-domain validators
 python3 src/cross_domain_orchestrator.py      # Run fixed-point orchestrator
 python3 scripts/generate_figures.py           # Regenerate 300-DPI PNG & vector SVG figures
+pip install weasyprint                # PDF build dependency
+python3 scripts/build_docs.py         # Rebuild journal-grade docs/*.pdf deliverables
 ```
 
 ## Artifact Inventory
 - `src/cross_domain_orchestrator.py` & 4 domain validators
+- `scripts/build_docs.py` — WeasyPrint builder for the `docs/*.pdf` deliverables
 - `scripts/generate_figures.py` — Publication pipeline & 4-panel sweep generator
 - `tests/test_validators.py` — 12-test automated cross-domain verification suite
-- `figures/cross_domain_{pipeline,sweep}_{300dpi.png,vector.svg}` — Publication-grade figures
-- `docs/` — `Master_Verification_Manual.pdf`, `Validation_Protocol.pdf`, `Highlights.pdf`
+- `figures/cross_domain_{pipeline,sweep}_vector.svg` — Publication-grade vector figures (300-DPI PNGs via `scripts/generate_figures.py`)
+- `docs/` — `Master_Verification_Manual.pdf`, `Validation_Protocol.pdf`, `Highlights.pdf` (generated locally via `scripts/build_docs.py`; not tracked in git)
+
+> **Binary artifacts:** The repository tracks the vector SVG figures. The 300-DPI PNG figures and the `docs/*.pdf` deliverables are generated locally with the commands above (`scripts/build_docs.py` embeds the committed SVG figures) and are included in the accompanying release archive.
