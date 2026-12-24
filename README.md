@@ -8,7 +8,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610714.svg)](https://doi.org/10.5281/zenodo.25610714)
 
 **Author:** Jacob J. Rasmussen (ORCID: `0009-0009-7084-6523`)
-**Affiliation:** Jacob J. Rasmussen — Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA
+**Affiliation:** Jacob J. Rasmussen — Independent Researcher, Wisconsin, USA
 
 > [!NOTE]
 > **Scope & Status:** Tier 1 — Active Software Candidate (cross-domain 0D/1D/2D-equilibrium verification suite for Papers I–IV). **Validity boundary:** Coupled reduced-order 0D/1D multiphysics screening with a 2D finite-difference Solov'ev Grad-Shafranov equilibrium solver. It is **not** a 3D FEM/CFD/MHD simulation and makes no claim of experimental validation.
@@ -83,9 +83,12 @@ Phase 3 of this suite and [`paper-IV-blanket-mhd-channel-flows`](https://github.
 | Toroidal field $B_0$ | $10\text{ T}$ | $9.2\text{ T}$ (ARC Table 1, Sorbom et al. 2015) |
 | Pb-17Li temperature | $723.15\text{ K}$ | $702.8\text{ K}$ (coupled blanket energy balance) |
 | Property basis | Martelli et al. (2019) Table 1: $\sigma = 8.312\times 10^5\text{ S/m}$, $\mu = 8.237\times 10^{-4}\text{ Pa}\cdot\text{s}$ | Suite correlations anchored at $\sigma(723\text{ K}) = 1.0\times 10^6\text{ S/m}$, $\mu(723\text{ K}) = 1.35\times 10^{-3}\text{ Pa}\cdot\text{s}$: $\sigma = 1.0081\times 10^6\text{ S/m}$, $\mu = 1.429\times 10^{-3}\text{ Pa}\cdot\text{s}$ |
-| Conducting-wall $dP/dz$ model | Exact Hunt (1965) Case II square-duct Fourier series, $c_w = 0.01$ | Conducting-wall correlation $dP/dz = \sigma u_0 B_0^2 c_w/(1+c_w)$, $c_w = 0.01$ |
+| Wall conductance ratios $c_w$ (conducting / SiC FCI / insulating) | $0.01$ / $0.00452$ / $0$ | $0.01$ / $0.0045203$ / $0$ |
+| Pressure-drop model | Exact Hunt (1965) Case II square-duct Fourier series ($b/a = 1$, insulating side walls); Shercliff (1953) series for the insulating duct | Conducting-wall and FCI: $dP/dz = \sigma u_0 B_0^2 c_w/(1+c_w)$ (the Hunt infinite-parallel-plate limit); insulating: $dP/dz = \sigma u_0 B_0^2/\mathrm{Ha}$ |
 | $\mathrm{Ha} = B_0 a\sqrt{\sigma/\mu}$ ($a = 0.1\text{ m}$) | $31{,}766.1$ | $24{,}436.3$ |
 | Conducting-wall $|dP/dz|$ | $0.5411\text{ MPa/m}$ | $0.8448\text{ MPa/m}$ |
+| FCI $|dP/dz|$ | $0.3043\text{ MPa/m}$ | $0.3840\text{ MPa/m}$ |
+| Insulating $|dP/dz|$ | $0.002629\text{ MPa/m}$ | $0.00349\text{ MPa/m}$ |
 
 For reference, evaluating the Paper IV Hunt solver with Martelli (2019) properties at the suite operating point ($B_0 = 9.2\text{ T}$, $702.8\text{ K}$) gives $\mathrm{Ha} = 28{,}075.2$ and $|dP/dz| = 0.4722\text{ MPa/m}$. The suite's conducting-wall correlation equals the Hunt parallel-plate ($b/a \to \infty$) limit, which Paper IV reports as $0.8230\text{ MPa/m}$ at its own $10\text{ T}$ benchmark.
 

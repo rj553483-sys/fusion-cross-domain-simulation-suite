@@ -231,7 +231,7 @@ def cover_letter_html(title, journal, repo, summary_bullets):
 <p><strong>Date:</strong> December 24, 2026<br/>
 <strong>To:</strong> Editorial Board, <em>{journal}</em><br/>
 <strong>From:</strong> Jacob J. Rasmussen (ORCID: 0009-0009-7084-6523)<br/>
-Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA</p>
+Independent Researcher, Wisconsin, USA</p>
 <h2>Manuscript Submission</h2>
 <p>Dear Editor,</p>
 <p>Please find enclosed our original research manuscript titled <strong>&ldquo;{title}&rdquo;</strong> for consideration as a Regular Research Article in <em>{journal}</em> under the traditional subscription (no-fee) publishing model.</p>
@@ -266,7 +266,7 @@ p5_main = f"""
 <h1 class="paper-title">{t5}</h1>
 <div class="author-block">
   <span class="author-name">Jacob J. Rasmussen</span> &nbsp;|&nbsp; ORCID: 0009-0009-7084-6523<br/>
-  Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA
+  Independent Researcher, Wisconsin, USA
 </div>
 <div class="abstract-box">
   <div class="abstract-title">Executive Summary</div>
@@ -301,6 +301,20 @@ p5_main = f"""
 <h2>4. Cross-Paper Consistency &amp; Numerical Quality Assurance</h2>
 <p><strong>Fluid Inventory Separation:</strong> Phase 2 (pure liquid Li divertor CPS) and Phase 3 (eutectic Pb-17Li breeding blanket) maintain completely isolated thermophysical modules so surface tension and viscosity updates never cross-contaminate.</p>
 <p><strong>Grid Convergence &amp; Positivity:</strong> Three-level mesh refinement (21&times;21, 41&times;41, 81&times;81) yields Roache GCI<sub>12</sub> = 0.0853% (observed order p = 1.9546, asymptotic range ratio 1.002), well below the 1.0% ASME V&amp;V 20 verification threshold [1]. Electromagnetic stress-energy positivity T<sub>00</sub> = &frac12;(&varepsilon;<sub>0</sub>E<sup>2</sup> + &mu;<sub>0</sub><sup>&minus;1</sup>B<sup>2</sup>) &ge; 0 is enforced at every handshake.</p>
+
+<p><strong>Cross-Repository MHD Operating-Point Mapping (Paper IV 10 T / 723.15 K vs. Suite Phase 3 ARC 9.2 T / 702.8 K):</strong> Phase 3 of this suite and the standalone <code>paper-IV-blanket-mhd-channel-flows</code> (Paper IV) benchmark report different Hartmann numbers and pressure gradients. The table below maps the magnetic field, Pb-17Li temperature, property set, wall-conductance ratios, and pressure-drop model of each calculation side by side, so the difference is traceable to those inputs and is not a solver contradiction. Neither result supersedes the other. For reference, evaluating the Paper IV Hunt solver with Martelli (2019) properties at the suite operating point (B<sub>0</sub> = 9.2 T, 702.8 K) gives Ha = 28,075.2 and |dP/dz| = 0.4722 MPa/m at c<sub>w</sub> = 0.01.</p>
+<table class="mhd-map">
+  <thead><tr><th>Quantity</th><th>Paper IV standalone benchmark (<code>paper-IV-blanket-mhd-channel-flows</code>)</th><th>Suite Phase 3, coupled ARC baseline (<code>fusion-cross-domain-simulation-suite</code>)</th></tr></thead>
+  <tbody>
+    <tr><td>Toroidal field B<sub>0</sub></td><td>10.0 T</td><td>9.2 T (ARC Table 1, Sorbom et al. 2015)</td></tr>
+    <tr><td>Pb-17Li temperature</td><td>723.15 K</td><td>702.8 K (coupled blanket energy balance)</td></tr>
+    <tr><td>Pb-17Li property set</td><td>Martelli et al. (2019) Table 1: &sigma; = 8.312&times;10<sup>5</sup> S/m, &mu; = 8.237&times;10<sup>&minus;4</sup> Pa&middot;s</td><td>Suite correlations anchored at &sigma;(723 K) = 1.0&times;10<sup>6</sup> S/m, &mu;(723 K) = 1.35&times;10<sup>&minus;3</sup> Pa&middot;s, giving &sigma; = 1.0081&times;10<sup>6</sup> S/m, &mu; = 1.429&times;10<sup>&minus;3</sup> Pa&middot;s</td></tr>
+    <tr><td>Wall conductance ratios c<sub>w</sub></td><td>0.01 (conducting) / 0.00452 (SiC FCI) / 0 (insulating)</td><td>0.01 (conducting) / 0.0045203 (SiC FCI) / 0 (insulating)</td></tr>
+    <tr><td>Pressure-drop model</td><td>Exact Hunt (1965) Case II square-duct Fourier series (b/a = 1, insulating side walls); Shercliff (1953) series for the insulating duct</td><td>Conducting-wall and FCI: dP/dz = &sigma;u<sub>0</sub>B<sub>0</sub><sup>2</sup>c<sub>w</sub>/(1 + c<sub>w</sub>) (the Hunt infinite-parallel-plate limit); insulating: dP/dz = &sigma;u<sub>0</sub>B<sub>0</sub><sup>2</sup>/Ha</td></tr>
+    <tr><td>Hartmann number Ha = B<sub>0</sub>a&radic;(&sigma;/&mu;), a = 0.1 m</td><td>31,766.1</td><td>24,436.3</td></tr>
+    <tr><td>|dP/dz| conducting / FCI / insulating (MPa/m)</td><td>0.5411 / 0.3043 / 0.002629</td><td>0.8448 / 0.3840 / 0.00349</td></tr>
+  </tbody>
+</table>
 
 <h2>References</h2>
 <ol class="refs">
