@@ -98,7 +98,7 @@ boxes = [
      f"B_max = {p4['peak_coil_field_T']:.1f} T\n"
      f"e_ax = {p4['axial_strain_pct']:.3f}%\n"
      f"tau_L/R = {p4['tau_L_R_sec']:.2f} s\n"
-     f"T_max = {p4['peak_quench_temp_K']:.0f} K (<200 K)"),
+     f"T_peak = {p4['peak_quench_temp_K']:.2f} K (ODE, limit 200 K)"),
     (10.60, '#fef2f2', CRIMSON, 'Phase 5 (Paper III)\nVessel Tsai-Wu',
      f"Inconel 718 (Unanchored)\n"
      f"f_TW = {p5['tsai_wu_metric_f_TW']:.4f} (<=1)\n"
@@ -146,8 +146,10 @@ fig, axes = plt.subplots(2, 2, figsize=(12.2, 8.2), dpi=300)
 ax = axes[0, 0]
 dpa_vals = np.linspace(0.0, 20.0, 100)
 q_vals = [calc_dryout_heat_flux(float(d), q_baseline=15.0)[0] for d in dpa_vals]
-ax.plot(dpa_vals, q_vals, color=TEAL, lw=2.4, label=r"$q''_{mathrm{dryout}}(mathrm{dpa})$ (solver)")
+ax.plot(dpa_vals, q_vals, color=TEAL, lw=2.4, label=r"$q''_{mathrm{dryout}}(mathrm{dpa})$ (Darcy-evaporation limit)")
 ax.axhline(15.0, color=CRIMSON, ls='--', lw=1.5, label=r'Baseline Load (15.0 MW/m$^2$)')
+ax.axhspan(10.0, 25.0, color=AMBER, alpha=0.18, label=r'COMPASS/Pilot-PSI/EU-DEMO range (10-25 MW/m$^2$)')
+ax.set_yscale('log')
 ax.set_xlabel('Neutron Fluence (dpa)')
 ax.set_ylabel(r"Dryout Heat Flux (MW/m$^2$)")
 ax.set_title('(a) Phase 2: Liquid-Li CPS Dryout Envelope')
@@ -182,7 +184,7 @@ ax.axvline(p4['axial_strain_pct'], color=BLUE, ls=':', lw=1.5,
 ax.set_xlabel('Axial Strain (%)')
 ax.set_ylabel(r'Normalized $J_c / J_{c0}$')
 ax.set_ylim(0.995, 1.001)
-ax.set_title(r'(c) Phase 4: REBCO Strain Window ($T_{max} = 185$ K)')
+ax.set_title(rf"(c) Phase 4: REBCO Strain Window ($T_{{peak}}$ = {p4['peak_quench_temp_K']:.2f} K, ODE)")
 ax.legend(fontsize=8.0, loc='lower center')
 
 ax = axes[1, 1]

@@ -1,5 +1,5 @@
 Operational_State,Fluence_dpa,Pore_Radius_um,Capillary_Press_kPa,Permeability_10e11_m2,Dryout_Flux_MW_m2,Safety_Factor,REBCO_Scaling_Jc_Jc0,Axial_Strain_pct,L_R_Time_Constant_s,Tsai_Wu_Metric_f_TW,Strength_Reserve_SRR,Von_Mises_Stress_MPa,Von_Mises_Reserve,Hartmann_Number_Ha,Boundary_Layer_um,MHD_Pressure_Drop_Conducting_MPa_m,MHD_Pressure_Drop_FCI_MPa_m,Operational_Status
-Pristine State,0.0,25.0,27.0459,1.25,41.5,2.7667,1.0,0.0,2.1429,0.283042,1.798473,561.8539,1.673033,24436.32,4.0923,0.8448,0.384,Operational (Safe)
-Replacement Limit,9.8,17.4533,38.7405,0.4103,16.3036,1.0869,0.999618,-0.3,2.1429,0.283042,1.798473,561.8539,1.673033,24436.32,4.0923,0.8448,0.384,Operational (Safe)
-Dryout Parity,13.0,16.5943,40.7458,0.3509,14.2987,0.9532,0.999479,0.35,2.1429,0.283042,1.798473,561.8539,1.673033,24436.32,4.0923,0.8448,0.384,Thermal Dryout Limit Exceeded
-Extreme Damage,20.0,15.6879,43.0999,0.2948,12.3559,0.8237,0.99847,0.6,2.1429,0.283042,1.798473,561.8539,1.673033,24436.32,4.0923,0.8448,0.384,Thermal Dryout & Strain Limit Exceeded
+Pristine State,0.0,25.0,28.503,1.25,8212.7977,547.5198,1.0,0.0,2.1429,0.283042,1.798473,561.8539,1.673033,24436.32,4.0923,0.8448,0.384,Operational (Safe)
+Replacement Limit,9.8,17.4533,40.8276,0.0259,243.7451,16.2497,0.999618,-0.3,2.1429,0.283042,1.798473,561.8539,1.673033,24436.32,4.0923,0.8448,0.384,Operational (Safe)
+High Fluence (13 dpa),13.0,16.5943,42.941,0.0161,159.52,10.6347,0.999479,0.35,2.1429,0.283042,1.798473,561.8539,1.673033,24436.32,4.0923,0.8448,0.384,Operational (Safe)
+Extreme Damage,20.0,15.6879,45.4219,0.0096,100.5549,6.7037,0.99847,0.6,2.1429,0.283042,1.798473,561.8539,1.673033,24436.32,4.0923,0.8448,0.384,Reversible Strain Limit Exceeded

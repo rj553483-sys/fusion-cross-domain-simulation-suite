@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.3.0 — 2026-12-24 (Lead Investigator Pass 2: First-Principles Dryout & Quench Hot Spot)
+
+### Fixed & Replaced
+- **Phase 2 capillary dryout (`src/thermal_cps_validator.py`):** Removed the empirical scaling anchored at `41.50 MW/m^2`. `q''_dryout` is now solved from the 1D Darcy–evaporation momentum–energy balance `dP_cap = 2 sigma(T) cos(theta)/r_eff = (mu/K) [q''/(rho h_fg)] L_wick + rho g H_wick`, with Carman–Kozeny permeability, Davison (1968) temperature-dependent Li `sigma(T)`, `mu(T)`, `rho(T)` at 673.15 K, `h_fg = 21.18 MJ/kg`, 1.0 mm wick (COMPASS mesh thickness), and explicit dpa-dependent porosity (`eps = eps_0 (r_eff/r_eff,0)^2`) and Bruggeman tortuosity degradation. Computed `q''_dryout` = 8212.80 MW/m^2 (0 dpa), 243.75 (9.8 dpa), 159.52 (13.0 dpa), 100.55 (20.0 dpa). This through-wick capillary supply limit lies far above the published COMPASS / Pilot-PSI / EU-DEMO ~10–25 MW/m^2 range, which is set by surface temperature, mesh mechanics and cooling limits not represented by the capillary balance; the README reports this discrepancy explicitly. Capillary pressure now uses Davison `sigma(673.15 K) = 0.3689 N/m` (28.50 kPa at 25 um) instead of the fixed 0.350 N/m.
+- **Phase 4 quench hot spot (`src/rebco_magnet_validator.py`):** Removed the empirical power law anchored at `185 K`. `T_peak` is now obtained by integrating the 0D adiabatic ODE `C_vol,eff(T) dT/dt = rho_Cu(T, B, RRR) J_Cu(t)^2` with `solve_ivp` (DOP853) over the detection delay and dump-resistor decay, cross-checked with the quench-integral form (relative difference 5.7e-9). Uses Matula (1979) Cu resistivity, NIST Monograph 177 Kohler magnetoresistance, RRR = 100, NIST OFHC Cu and 316 stainless specific heats, and Hastelloy C-276 specific heat, on the ARC TF CICC (70 kA, 40x40 mm^2, 45.9% Cu). `tau_dump = 14.29 s` from ~1 GJ/coil and ~2 kV; `t_det = 1.0 s` is a stated assumption. Computed `T_peak = 191.86 K` (< 200 K), with sensitivity to `t_det` and `V_dump` reported in the output JSON.
+- **Sweep label:** `Dryout Parity` (13.0 dpa) renamed `High Fluence (13 dpa)` because the first-principles dryout limit no longer crosses the 15 MW/m^2 baseline in the sweep.
+- **Docs, figures, tests:** README ledger and new first-principles section; `scripts/build_docs.py` ledger rows; figure labels now read solver values (`T_peak = 191.86 K (ODE)`), panel (a) uses a log axis with the 10–25 MW/m^2 published band. Added `tests/test_first_principles_pass2.py` (10 tests) and updated the Young–Laplace test for Davison `sigma(T)`: **44/44 passing, 0 xfails, 0 skips**. `data/shared_physical_constants.json` unchanged (SHA-256 `2e3ad1a0…aec`).
+
 ## v2.2.0 — 2026-12-24 (First-Principles Physics Remediation & True Multiphysics Coupling)
 
 ### Fixed & Replaced

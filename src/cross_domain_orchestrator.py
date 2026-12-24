@@ -320,7 +320,7 @@ def run_master_orchestrator(
         sweep_cases = [
             ("Pristine State", 0.0, 0.00),
             ("Replacement Limit", 9.8, -0.30),
-            ("Dryout Parity", 13.0, 0.35),
+            ("High Fluence (13 dpa)", 13.0, 0.35),
             ("Extreme Damage", 20.0, 0.60),
         ]
         sweep_rows = []

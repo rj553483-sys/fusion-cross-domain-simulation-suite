@@ -5,7 +5,7 @@ Targeted for Fusion Engineering and Design
 Author: Jacob James Rasmussen (ORCID: 0009-0009-7084-6523)
 """
 
-__version__ = "2.2.0"
+__version__ = "2.3.0"
 __author__ = "Jacob James Rasmussen"
 __email__ = "jrasmussen38@student.cvtc.edu"
 

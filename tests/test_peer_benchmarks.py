@@ -96,7 +96,10 @@ def test_mhd_outputs_equal_independent_closed_form():
 
 
 def test_capillary_pressure_equals_young_laplace():
-    expect = 2.0 * 0.350 * math.cos(math.radians(15.0)) / 25.0e-6 / 1e3
+    # Davison (1968) Eq. (6) surface tension at the 673.15 K CPS reference temperature
+    sigma = 0.447 - 1.07e-4 * 673.15 - 1.35e-8 * 673.15 ** 2
+    assert cps.li_surface_tension(673.15) == pytest.approx(sigma, rel=1e-12)
+    expect = 2.0 * sigma * math.cos(math.radians(15.0)) / 25.0e-6 / 1e3
     assert cps.calc_capillary_pressure(25.0) == pytest.approx(expect, rel=1e-12)
 
 

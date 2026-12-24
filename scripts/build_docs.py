@@ -285,9 +285,9 @@ p5_main = f"""
   <thead><tr><th>Phase &amp; Companion Paper</th><th>Governing Physics &amp; Fluid/Material</th><th>Key Verified Metrics</th><th>Residual</th><th>Status</th></tr></thead>
   <tbody>
     <tr><td><strong>Phase 1:</strong> Core Magnetics</td><td>Grad-Shafranov Equilibrium</td><td>B<sub>0</sub> = 10.0 T, I<sub>p</sub> = 8.0 MA</td><td>0.0050%</td><td>CONVERGED</td></tr>
-    <tr><td><strong>Phase 2:</strong> Paper I (Li CPS)</td><td>Pure Li (&gamma;<sub>LV</sub>=0.350 N/m), W-CPS</td><td>r<sub>p</sub>=25.0 &mu;m, &Delta;P<sub>cap</sub>=27.05 kPa, q&Prime;=41.5 MW/m<sup>2</sup>, SF=2.77</td><td>0.0150%</td><td>PASSED</td></tr>
+    <tr><td><strong>Phase 2:</strong> Paper I (Li CPS)</td><td>Pure Li, Darcy-evaporation capillary limit (1 mm wick)</td><td>r<sub>p</sub>=25.0 &mu;m, &Delta;P<sub>cap</sub>=28.50 kPa, q&Prime;=8212.8 MW/m<sup>2</sup>, SF=548.6</td><td>1.3e-16</td><td>PASSED</td></tr>
     <tr><td><strong>Phase 3:</strong> Paper IV (MHD)</td><td>Pb-17Li (&mu;=1.35 mPa&middot;s, Martelli 2019)</td><td>Ha=27,216.6, &delta;<sub>H</sub>=3.67 &mu;m, dP/dz=0.9901 / 0.4500 / 0.00367 MPa/m</td><td>0.0000%</td><td>PASSED</td></tr>
-    <tr><td><strong>Phase 4:</strong> Paper II (REBCO)</td><td>NI REBCO (&rho;<sub>ct</sub>=1.5&times;10<sup>&minus;9</sup> &Omega;&middot;m<sup>2</sup>)</td><td>&tau;<sub>L/R</sub>=2.14 s, T<sub>max</sub>=185.0 K (&lt; 200 K), &varepsilon; &isin; [&minus;0.30, +0.35]%</td><td>0.0000%</td><td>PASSED</td></tr>
+    <tr><td><strong>Phase 4:</strong> Paper II (REBCO)</td><td>ARC TF CICC, 0D adiabatic quench ODE</td><td>&tau;<sub>L/R</sub>=2.14 s, T<sub>peak</sub>=191.86 K (&le; 200 K), &epsilon; &isin; [&minus;0.30, +0.35]%</td><td>5.7e-09</td><td>PASSED</td></tr>
     <tr><td><strong>Phase 5:</strong> Paper III (Vessel)</td><td>Inconel 718 Shear Key Pins</td><td>DAF=1.85, Exact Tsai-Wu FI=0.3674, SRR=1.5969 (Suite: 1.61)</td><td>0.0000%</td><td>PASSED</td></tr>
   </tbody>
 </table>
