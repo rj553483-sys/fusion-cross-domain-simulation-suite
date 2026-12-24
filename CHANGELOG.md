@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — 2026-12-24 (Phase 5 aligned with Paper III v3.0.0; cross-repo MHD operating-point note)
+
+### Changed
+- **Phase 5 structural check (`src/structural_tsaiwu_validator.py`, `src/cross_domain_orchestrator.py`):** Replaced the legacy screening inputs (hardcoded nominal stresses `-158.5, -110.0, 180.0 MPa` scaled by `(Ip*B0)/80`, a blanket thermal factor, and empirical `DAF = 1.85` adjusted by `tau_L/R`) with the physics-derived model of `paper-III-vacuum-vessel-mechanics` v3.0.0: EM Lorentz loads from `(I_halo, TPF, B0, R0, a)`, 18-sector shear-key pin static stresses, SDOF modal properties, and the peak half-sine transient DAF over the 50-200 Hz sweep (`solve_ivp`). The primary criterion is now isotropic von Mises / Tresca yield. Coupled ARC baseline: `I_halo = 1.8 MA`, `DAF = 1.6469`, peak pin von Mises `647.52 MPa`, Tresca `679.95 MPa`, FoS `1.4517` (vM) / `1.3825` (Tresca) vs 940 MPa at 1030 K, identical to Paper III v3.0.0. The legacy anisotropic Tsai-Wu metric is retained only as a labeled legacy screening comparison (`f_TW = 0.3442`, `SRR = 1.617`), with no primary citation for the anisotropic Inconel 718 strengths.
+- **Stale docstring fixed:** the validator docstring quoted the legacy standalone values `0.3674 / 1.5969` as the baseline while the coupled output was `0.2830 / 1.798`; it now documents the Paper III-aligned baseline and labels the legacy values.
+- **Docs/figures:** README ledger row, new Phase 5 alignment section, `scripts/build_docs.py` Phase 5 row, and figure labels updated. Added `tests/test_phase5_paper3_alignment.py` (4 tests): **48/48 passing**.
+- **Cross-repository note:** README explains why Paper IV (`B0 = 10 T`, Martelli 2019 properties, exact Hunt square duct: `Ha = 31,766.1`, `dP/dz = 0.5411 MPa/m`) and suite Phase 3 (`B0 = 9.2 T`, `T = 702.8 K`, suite property anchors, conducting-wall correlation: `Ha = 24,436.3`, `dP/dz = 0.8448 MPa/m`) differ.
+- `data/shared_physical_constants.json` unchanged.
+
 ## v2.3.0 — 2026-12-24 (Lead Investigator Pass 2: First-Principles Dryout & Quench Hot Spot)
 
 ### Fixed & Replaced

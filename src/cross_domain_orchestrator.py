@@ -8,7 +8,7 @@ doi:10.1016/j.fusengdes.2015.07.008):
   Phase 2: PFC Hydrodynamics & Liquid-Li Thermal CPS (Paper I)
   Phase 3: Pb-17Li Blanket MHD with Temperature-Dependent Properties (Paper IV)
   Phase 4: High-Field REBCO Magnet Lorentz Strain & Quench Dynamics (Paper II)
-  Phase 5: Vacuum Vessel Structural Tsai-Wu & von Mises Yield (Paper III)
+  Phase 5: Vacuum Vessel Shear-Key Pin Isotropic von Mises / Tresca Yield (Paper III v3.0.0)
 
 Cross-domain state variables passed between phases each iteration:
   - Phase 1 -> Phase 2: P_alpha, plasma surface area, divertor heat load q_div
@@ -17,8 +17,10 @@ Cross-domain state variables passed between phases each iteration:
     heating + FCI MHD pumping dissipation), changing Pb-17Li mu(T), sigma(T), Ha, dP/dz
   - Phase 1 & Phase 3 -> Phase 4: peak coil field B_peak (23.0 T) + thermal-gradient
     strain contribution -> axial strain e_ax -> J_c/J_c0 and tau_L/R
-  - Phase 1 & Phase 4 -> Phase 5: electromagnetic halo load scaling with (Ip * B0)
-    and structural stresses -> unanchored f_TW, SRR, von Mises stress sigma_vm
+  - Phase 1 -> Phase 5: halo current I_halo = 1.8 MA * (Ip / 7.8 MA) and toroidal
+    field B0 -> physics-derived EM loads, pin stresses, SDOF transient DAF ->
+    isotropic von Mises / Tresca yield FoS (legacy Tsai-Wu screening reported only
+    as a comparison)
 
 All residuals, GCI values, and sweep CSV rows are computed directly from the
 solvers (zero hard-coded residuals, zero anchored constants, zero literal CSV rows).
@@ -45,13 +47,7 @@ try:
         calc_lorentz_axial_strain_pct,
         validate_rebco_magnet,
     )
-    from .structural_tsaiwu_validator import (
-        DAF_REF,
-        SIGMA1_REF,
-        SIGMA2_REF,
-        TAU13_REF,
-        validate_structural_tsaiwu,
-    )
+    from .structural_tsaiwu_validator import validate_structural_primary
     from .mhd_channel_validator import (
         RHO_REF,
         T_REF_K,
@@ -81,13 +77,7 @@ except ImportError:
         calc_lorentz_axial_strain_pct,
         validate_rebco_magnet,
     )
-    from structural_tsaiwu_validator import (
-        DAF_REF,
-        SIGMA1_REF,
-        SIGMA2_REF,
-        TAU13_REF,
-        validate_structural_tsaiwu,
-    )
+    from structural_tsaiwu_validator import validate_structural_primary
     from mhd_channel_validator import (
         RHO_REF,
         T_REF_K,
@@ -102,8 +92,6 @@ except ImportError:
 PB17LI_CP_J_KG_K = 189.0
 BLANKET_CHANNEL_LENGTH_M = 4.0
 BLANKET_INLET_TEMP_K = 680.0
-# Reference halo-load product (Ip_ref = 8.0 MA, B0_ref = 10.0 T -> 80.0 MA.T)
-HALO_REF_IP_B0 = 80.0
 
 
 def _default_data_dir() -> str:
@@ -191,20 +179,9 @@ def run_master_orchestrator(
         e_ax_next = e_lorentz_pct + e_therm_pct
         phase4 = validate_rebco_magnet(e_ax_pct=e_ax_next, B_peak_T=B_peak_T)
 
-        # Phase 5: Structural Tsai-Wu & von Mises driven by Phase 1 halo load (Ip * B0)
-        # and Phase 4 quench/disruption L/R damping ratio
-        halo_scale = (Ip_MA * B0) / HALO_REF_IP_B0
-        # Slight thermal-expansion stress contribution from blanket temperature rise
-        thermal_stress_factor = 1.0 + 5.0e-4 * (T_blanket_next - T_REF_K)
-        load_scale = halo_scale * thermal_stress_factor
-        # Dynamic amplification factor scales weakly with normalized tau_L/R
-        daf_coupled = DAF_REF * (2.142857 / phase4["tau_L_R_sec"]) ** 0.05
-        phase5 = validate_structural_tsaiwu(
-            sigma1=SIGMA1_REF * load_scale,
-            sigma2=SIGMA2_REF * load_scale,
-            tau13=TAU13_REF * load_scale,
-            DAF=daf_coupled,
-        )
+        # Phase 5: Paper III v3.0.0 physics-derived isotropic von Mises / Tresca check.
+        # Halo current scales with plasma current; Lorentz loads scale with B0.
+        phase5 = validate_structural_primary(B0_T=B0, Ip_MA=Ip_MA, R0_m=R0, a_m=a)
         sigma_vm_next = phase5["von_mises_stress_MPa"]
 
         ha_raw = calc_hartmann_number(

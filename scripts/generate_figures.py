@@ -20,12 +20,7 @@ from src.mhd_channel_validator import (
     calc_pb17li_viscosity,
 )
 from src.rebco_magnet_validator import calc_critical_current_scaling
-from src.structural_tsaiwu_validator import (
-    SIGMA1_REF,
-    SIGMA2_REF,
-    TAU13_REF,
-    calc_strength_reserve_ratio,
-)
+from src.structural_tsaiwu_validator import calc_strength_reserve_ratio
 from src.thermal_cps_validator import calc_dryout_heat_flux
 
 # Deterministic SVG output: stable element IDs across runs (matplotlib >= 3.x)
@@ -99,11 +94,11 @@ boxes = [
      f"e_ax = {p4['axial_strain_pct']:.3f}%\n"
      f"tau_L/R = {p4['tau_L_R_sec']:.2f} s\n"
      f"T_peak = {p4['peak_quench_temp_K']:.2f} K (ODE, limit 200 K)"),
-    (10.60, '#fef2f2', CRIMSON, 'Phase 5 (Paper III)\nVessel Tsai-Wu',
-     f"Inconel 718 (Unanchored)\n"
-     f"f_TW = {p5['tsai_wu_metric_f_TW']:.4f} (<=1)\n"
-     f"SRR = {p5['strength_reserve_ratio_SRR']:.3f}\n"
-     f"VM = {p5['von_mises_stress_MPa']:.1f} MPa (R={p5['von_mises_reserve_ratio']:.2f})"),
+    (10.60, '#fef2f2', CRIMSON, 'Phase 5 (Paper III)\nVessel Pin Yield',
+     f"Inconel 718 (isotropic)\n"
+     f"DAF = {p5['DAF']:.4f}\n"
+     f"VM = {p5['von_mises_stress_MPa']:.1f} MPa (FoS={p5['von_mises_reserve_ratio']:.2f})\n"
+     f"Legacy f_TW = {p5['tsai_wu_metric_f_TW']:.4f} (screening)"),
 ]
 
 for idx, (x, fc, ec, title, body) in enumerate(boxes):
@@ -189,15 +184,15 @@ ax.legend(fontsize=8.0, loc='lower center')
 
 ax = axes[1, 1]
 daf_s = np.linspace(1.0, 2.5, 100)
-s1, s2, t13 = p5['sigma_1_MPa'], p5['sigma_2_MPa'], p5['tau_13_MPa']
+s1, s2, t13 = (p5['pin_static_stress_MPa'][k] for k in ('sigma_1', 'sigma_2', 'tau_13'))
 srr_s = [calc_strength_reserve_ratio(s1, s2, t13, float(d)) for d in daf_s]
-ax.plot(daf_s, srr_s, color=CRIMSON, lw=2.4, label='Inconel 718 Unanchored SRR(DAF)')
+ax.plot(daf_s, srr_s, color=CRIMSON, lw=2.4, label='Legacy Tsai-Wu SRR(DAF), screening only')
 ax.axhline(1.0, color=NAVY, ls='--', lw=1.4, label='Yield Threshold (SRR = 1.0)')
 ax.axvline(p5['DAF'], color=AMBER, ls=':', lw=1.5,
-           label=f"ARC Coupled (DAF={p5['DAF']:.2f}, SRR={p5['strength_reserve_ratio_SRR']:.2f})")
+           label=f"Paper III peak transient (DAF={p5['DAF']:.4f}, legacy SRR={p5['strength_reserve_ratio_SRR']:.2f})")
 ax.set_xlabel('Dynamic Amplification Factor (DAF)')
 ax.set_ylabel('Strength Reserve Ratio (SRR)')
-ax.set_title('(d) Phase 5: Vacuum Vessel Shear Key Pin Reserves')
+ax.set_title(f"(d) Phase 5: Pin von Mises FoS = {p5['von_mises_reserve_ratio']:.2f} (Legacy Tsai-Wu SRR vs. DAF)")
 ax.legend(fontsize=8.0)
 
 fig.suptitle(

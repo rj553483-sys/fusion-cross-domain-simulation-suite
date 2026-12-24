@@ -2,7 +2,7 @@
 
 ![Convergence](https://img.shields.io/badge/Orchestrator-CONVERGED%20(4%20iters)-0f766e)
 ![GCI](https://img.shields.io/badge/Roache%20GCI__12-0.0853%25%20(3--grid)-1d4ed8)
-![Tests](https://img.shields.io/badge/pytest-44%2F44%20passing-0f766e)
+![Tests](https://img.shields.io/badge/pytest-48%2F48%20passing-0f766e)
 ![ORCID](https://img.shields.io/badge/ORCID-0009--0009--7084--6523-475569)
 [![CI](https://github.com/rj553483-sys/fusion-cross-domain-simulation-suite/actions/workflows/python-test.yml/badge.svg)](https://github.com/rj553483-sys/fusion-cross-domain-simulation-suite/actions/workflows/python-test.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610714.svg)](https://doi.org/10.5281/zenodo.25610714)
@@ -18,7 +18,7 @@
 ---
 
 ## Executive Summary
-This master verification suite couples all five physical domains into a **genuinely coupled 5-phase fixed-point multiphysics orchestrator** at the published ARC Table 1 operating point ($B_0 = 9.2\text{ T}, I_p = 7.8\text{ MA}, P_f = 525\text{ MW}$). Phase 1 solves the 2D axisymmetric Solov'ev Grad-Shafranov PDE on three nested finite-difference grids ($21\times 21$, $41\times 41$, $81\times 81$) to compute a genuine 3-grid **Roache Grid Convergence Index $\text{GCI}_{12} = 0.0853\%$** (observed order $p = 1.9546$, asymptotic ratio $1.002$) and verifies local electromagnetic + thermal energy-density positivity ($u_{\text{em}} + u_{\text{th}} \ge 19.35\text{ MJ/m}^3 > 0$) across the entire computational domain. Fixed-point coupling across Phases 1–5 converges in **4 iterations** to floating-point tolerance ($< 10^{-6}$), with **44/44 passing `pytest` checks** (0 xfails, 0 skips).
+This master verification suite couples all five physical domains into a **genuinely coupled 5-phase fixed-point multiphysics orchestrator** at the published ARC Table 1 operating point ($B_0 = 9.2\text{ T}, I_p = 7.8\text{ MA}, P_f = 525\text{ MW}$). Phase 1 solves the 2D axisymmetric Solov'ev Grad-Shafranov PDE on three nested finite-difference grids ($21\times 21$, $41\times 41$, $81\times 81$) to compute a genuine 3-grid **Roache Grid Convergence Index $\text{GCI}_{12} = 0.0853\%$** (observed order $p = 1.9546$, asymptotic ratio $1.002$) and verifies local electromagnetic + thermal energy-density positivity ($u_{\text{em}} + u_{\text{th}} \ge 19.35\text{ MJ/m}^3 > 0$) across the entire computational domain. Fixed-point coupling across Phases 1–5 converges in **4 iterations** to floating-point tolerance ($< 10^{-6}$), with **48/48 passing `pytest` checks** (0 xfails, 0 skips).
 
 ## Master Cross-Domain Verification Ledger (`data/master_system_verification.json`)
 | Phase & Companion Repo | Physics Domain | Verified Coupled ARC Baseline Metrics | Residual | Status |
@@ -27,7 +27,7 @@ This master verification suite couples all five physical domains into a **genuin
 | **Phase 2:** [Paper I](https://github.com/rj553483-sys/paper-I-liquid-cps-hydrodynamics) | Liquid Li CPS (Laminar Feed), 1D Darcy–evaporation capillary limit | $\text{Ta} = 400 \le 1708,\ r_p = 25.0\ \mu\text{m},\ \Delta P_{\text{cap}} = 28.50\text{ kPa},\ q''_{\text{dryout}} = 8212.80\text{ MW/m}^2,\ \text{SF} = 548.63$ | $1.3 \times 10^{-16}$ | PASSED |
 | **Phase 3:** [Paper IV](https://github.com/rj553483-sys/paper-IV-blanket-mhd-channel-flows) | Pb-17Li Blanket MHD ($T_{\text{blk}} = 702.8\text{ K}$) | $\text{Ha} = 24{,}436.3,\ \delta_H = 4.09\ \mu\text{m},\ dP/dz = 0.8448 / 0.3840 / 0.00349\text{ MPa/m}$ | $0.0$ | PASSED |
 | **Phase 4:** [Paper II](https://github.com/rj553483-sys/paper-II-rebco-magnet-protection) | ARC TF CICC adiabatic quench ODE & Lorentz strain | $B_{\max} = 23.0\text{ T},\ \varepsilon_{\text{ax}} = 0.241\%,\ J_c/J_{c0} = 0.9998,\ \tau_{\text{dump}} = 14.29\text{ s},\ T_{\text{peak}} = 191.86\text{ K}$ | $5.7 \times 10^{-9}$ | PASSED |
-| **Phase 5:** [Paper III](https://github.com/rj553483-sys/paper-III-vacuum-vessel-mechanics) | Inconel 718 Unanchored Tsai-Wu & von Mises | $\text{DAF} = 1.85,\ f_{\text{TW}} = 0.2830,\ \text{SRR} = 1.798,\ \sigma_{\text{vm}} = 561.9\text{ MPa}$ (Reserve $1.67$ vs $940\text{ MPa}$) | $2.2 \times 10^{-16}$ | PASSED |
+| **Phase 5:** [Paper III](https://github.com/rj553483-sys/paper-III-vacuum-vessel-mechanics) | Inconel 718 shear-key pins: physics-derived EM loads + SDOF transient DAF, **primary isotropic von Mises / Tresca** (Paper III v3.0.0) | $I_{\text{halo}} = 1.8\text{ MA},\ \text{DAF} = 1.6469,\ \sigma_{\text{vm}} = 647.52\text{ MPa},\ S_{\text{int}} = 679.95\text{ MPa}$; FoS $= 1.4517$ (vM) / $1.3825$ (Tresca) vs $940\text{ MPa}$ at $1030\text{ K}$. Legacy Tsai-Wu screening only: $f_{\text{TW}} = 0.3442,\ \text{SRR} = 1.617$ | $2.2 \times 10^{-16}$ | PASSED |
 
 ## First-Principles Phase 2 & Phase 4 Models (v2.3.0)
 
@@ -53,6 +53,42 @@ with Carman–Kozeny permeability $K = \varepsilon^3 d_p^2 / [180(1-\varepsilon)
 - Protection: $\tau_{\text{dump}} = 2E_{\text{coil}}/(I_0 V_{\text{dump}}) = 14.29\text{ s}$ from ~1 GJ per coil (18 GJ / 18 TF coils) and the ~2 kV maximum expected quench voltage; detection + switching delay $t_{\text{det}} = 1.0\text{ s}$ is a **stated screening assumption** (ARC notes that 20 K quench detection/protection remains to be designed).
 - Result: **$T_{\text{peak}} = 191.86\text{ K}$** (< 200 K). Sensitivity: $t_{\text{det}} = 0.1/0.5/2.0\text{ s} \rightarrow 166.73/177.54/223.45\text{ K}$; $V_{\text{dump}} = 1/5\text{ kV} \rightarrow 559.64/95.10\text{ K}$ (the 1 kV case exceeds the 300 K range of the NIST specific-heat fits, where $c_p$ is held at its 300 K value, so it is indicative only). The result depends strongly on assumed protection parameters and on the external-dump scenario; it does not model NI radial current redistribution.
 
+## Phase 5 Structural Alignment with Paper III v3.0.0
+
+Phase 5 (`src/structural_tsaiwu_validator.py`, `validate_structural_primary`) now uses the physics-derived structural model of [`paper-III-vacuum-vessel-mechanics`](https://github.com/rj553483-sys/paper-III-vacuum-vessel-mechanics) v3.0.0:
+
+1. **EM loads** from $(I_{\text{halo}}, \text{TPF}, B_0, R_0, a)$: $p_{\text{EM}} = K_{\text{peak}} B_0$ and $F_{\text{lat}} = \tfrac12(\text{TPF}-1) I_{\text{halo}} B_0 (2a)$. The nominal Paper III halo current $I_{\text{halo}} = 1.8\text{ MA}$ is scaled by $I_p / 7.8\text{ MA}$, and $B_0$ enters the Lorentz force directly, so Phase 1 operating-point changes propagate into Phase 5.
+2. **Pin static stresses** for the 18 shear-key pins (cantilever bending $\sigma_1$, bearing $\sigma_2$, Jourawski circular-section shear $\tau_{13}$).
+3. **SDOF transient DAF**: modal properties from the vessel shell mass and the 18 Timoshenko bending/shear pins ($f_n = 158.99\text{ Hz}$), with the peak half-sine transient DAF over the $50\text{–}200\text{ Hz}$ sweep integrated by `scipy.integrate.solve_ivp`.
+4. **Primary criterion**: isotropic von Mises equivalent stress and Tresca / ASME BPVC Section III stress intensity at the peak transient, with yield factors of safety against the cited Inconel 718 $1030\text{ K}$ yield ($940\text{ MPa}$, Sorbom et al. 2015).
+
+| Phase 5 quantity (coupled ARC baseline) | Value |
+|---|---:|
+| $I_{\text{halo}}$ / $B_0$ | $1.8\text{ MA}$ / $9.2\text{ T}$ |
+| Peak transient DAF (at $95\text{ Hz}$) | $1.6469$ |
+| Peak pin $(\sigma_1, \sigma_2, \tau_{13})$ | $(-444.88, -305.74, 296.59)\text{ MPa}$ |
+| von Mises $\sigma_{\text{vm}}$ / Tresca $S_{\text{int}}$ | $647.52$ / $679.95\text{ MPa}$ |
+| FoS vs $940\text{ MPa}$ ($1030\text{ K}$): von Mises / Tresca | $1.4517$ / $1.3825$ |
+| FoS vs SMC-045 RT minimum $1034.2\text{ MPa}$: von Mises | $1.5972$ |
+| Legacy Tsai-Wu screening $f_{\text{TW}}$ / SRR (comparison only) | $0.3442$ / $1.617$ |
+
+These reproduce the Paper III v3.0.0 nominal $1.8\text{ MA}$ case exactly. The previous Phase 5 scaled hardcoded legacy nominal stresses $(-158.5, -110.0, 180.0\text{ MPa})$ by $(I_p B_0)/(8\text{ MA}\cdot 10\text{ T})$, a blanket thermal factor, and an empirical $\text{DAF} = 1.85$ adjusted by $\tau_{L/R}$; those inputs are removed. The legacy anisotropic Tsai-Wu metric is retained **only as a legacy screening comparison**: it uses the shared-constants v2.1.0 anisotropic Inconel 718 strengths, for which no primary source is cited, and it is not used for the pass/fail status. The legacy standalone reference state $(-158.5, -110.0, 180.0\text{ MPa};\ \text{DAF}=1.85)$ gives $f_{\text{TW}} = 0.3674$, $\text{SRR} = 1.5969$, $\sigma_{\text{vm}} = 632.76\text{ MPa}$; it is not the Phase 5 baseline. The validator module docstring previously quoted these legacy values as if they were the baseline, while the coupled orchestrator output was $f_{\text{TW}} = 0.2830$, $\text{SRR} = 1.798$, $\sigma_{\text{vm}} = 561.9\text{ MPa}$; the docstring now states both legacy values and the Paper III-aligned baseline explicitly.
+
+## Cross-Repository Note: Phase 3 MHD Operating Point vs. Paper IV
+
+Phase 3 of this suite and [`paper-IV-blanket-mhd-channel-flows`](https://github.com/rj553483-sys/paper-IV-blanket-mhd-channel-flows) report different Hartmann numbers and pressure gradients because they evaluate different operating points, Pb-17Li property sets, and pressure-drop models. Neither result supersedes the other.
+
+| | Paper IV (standalone benchmark) | This suite, Phase 3 (coupled ARC baseline) |
+|---|---|---|
+| Toroidal field $B_0$ | $10\text{ T}$ | $9.2\text{ T}$ (ARC Table 1, Sorbom et al. 2015) |
+| Pb-17Li temperature | $723.15\text{ K}$ | $702.8\text{ K}$ (coupled blanket energy balance) |
+| Property basis | Martelli et al. (2019) Table 1: $\sigma = 8.312\times 10^5\text{ S/m}$, $\mu = 8.237\times 10^{-4}\text{ Pa}\cdot\text{s}$ | Suite correlations anchored at $\sigma(723\text{ K}) = 1.0\times 10^6\text{ S/m}$, $\mu(723\text{ K}) = 1.35\times 10^{-3}\text{ Pa}\cdot\text{s}$: $\sigma = 1.0081\times 10^6\text{ S/m}$, $\mu = 1.429\times 10^{-3}\text{ Pa}\cdot\text{s}$ |
+| Conducting-wall $dP/dz$ model | Exact Hunt (1965) Case II square-duct Fourier series, $c_w = 0.01$ | Conducting-wall correlation $dP/dz = \sigma u_0 B_0^2 c_w/(1+c_w)$, $c_w = 0.01$ |
+| $\mathrm{Ha} = B_0 a\sqrt{\sigma/\mu}$ ($a = 0.1\text{ m}$) | $31{,}766.1$ | $24{,}436.3$ |
+| Conducting-wall $|dP/dz|$ | $0.5411\text{ MPa/m}$ | $0.8448\text{ MPa/m}$ |
+
+For reference, evaluating the Paper IV Hunt solver with Martelli (2019) properties at the suite operating point ($B_0 = 9.2\text{ T}$, $702.8\text{ K}$) gives $\mathrm{Ha} = 28{,}075.2$ and $|dP/dz| = 0.4722\text{ MPa/m}$. The suite's conducting-wall correlation equals the Hunt parallel-plate ($b/a \to \infty$) limit, which Paper IV reports as $0.8230\text{ MPa/m}$ at its own $10\text{ T}$ benchmark.
+
 ## Publication Figures
 ![5-Phase Multiphysics Pipeline](figures/cross_domain_pipeline_vector.svg)
 ![Cross-Domain Coupled Verification Envelope](figures/cross_domain_sweep_vector.svg)
@@ -63,7 +99,7 @@ pip install -r requirements.txt
 pip install -e . --no-deps                    # editable install of the src/ package (pyproject.toml)
 python -m src.constants_loader                # shared-constants schema + solver-parameter consistency report
 python -m src.cross_domain_orchestrator       # Run coupled 5-phase fixed-point orchestrator (ARC Table 1)
-python -m pytest -v                           # 44/44 cross-domain, peer-benchmark & first-principles checks (0 xfails)
+python -m pytest -v                           # 48/48 cross-domain, peer-benchmark & first-principles checks (0 xfails)
 python3 scripts/generate_figures.py           # Regenerate 300-DPI PNG & deterministic vector SVG figures
 pip install weasyprint                        # Optional PDF build dependency
 python3 scripts/build_docs.py                 # Rebuild docs/*.pdf deliverables locally
@@ -75,7 +111,7 @@ python3 scripts/build_docs.py                 # Rebuild docs/*.pdf deliverables 
 - `data/shared_physical_constants.json` — Shared physical constants (schema v2.1.0), mirrored byte-identically across all six fusion repositories
 - `data/peer_benchmarks.json` — Crossref- and primary-text-verified peer benchmark tables (ARC 2015, SPARC 2020, ITER, PROCESS, Smolentsev 2010, Martelli 2019, FUSE 2024)
 - `data/master_system_verification.json` & `data/cross_domain_sweep_matrix.csv` — Deterministic solver-generated outputs (zero hard-coded rows or residuals)
-- `tests/test_validators.py` (12), `tests/test_shared_constants.py` (5), `tests/test_peer_benchmarks.py` (17), `tests/test_first_principles_pass2.py` (10) — **44/44 automated verification tests**
+- `tests/test_validators.py` (12), `tests/test_shared_constants.py` (5), `tests/test_peer_benchmarks.py` (17), `tests/test_first_principles_pass2.py` (10), `tests/test_phase5_paper3_alignment.py` (4) — **48/48 automated verification tests**
 - `scripts/generate_figures.py` — Deterministic vector SVG (`svg.hashsalt`, stripped timestamps) and 300-DPI PNG generator
 - `pyproject.toml` — Packaging metadata (v2.3.0, setuptools, Python >= 3.10, CI baseline 3.12)
 

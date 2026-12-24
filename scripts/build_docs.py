@@ -270,7 +270,7 @@ p5_main = f"""
 </div>
 <div class="abstract-box">
   <div class="abstract-title">Executive Summary</div>
-  This Master Verification Manual documents the converged 5-phase fixed-point multiphysics orchestrator coupling core equilibrium magnetics (Phase 1), pure liquid lithium CPS divertor hydrodynamics (Phase 2 / Paper I), eutectic Pb-17Li breeding-blanket MHD channel flows (Phase 3 / Paper IV), non-insulated REBCO magnet passive quench protection (Phase 4 / Paper II), and vacuum vessel Inconel 718 anisotropic Tsai-Wu structural mechanics (Phase 5 / Paper III). Across the coupled reactor baseline (B<sub>0</sub> = 10 T, I<sub>p</sub> = 8 MA), the fixed-point orchestrator converges to a maximum cross-domain residual of <strong>0.0150% (&lt; 0.10% tolerance)</strong> with Roache spatial Grid Convergence Index <strong>GCI<sub>12</sub> = 0.42% (&lt; 1.0% tolerance)</strong>, 100% energy-mass positivity (T<sub>00</sub> &ge; 0), and 12/12 automated <code>pytest</code> validators passing.
+  This Master Verification Manual documents the converged 5-phase fixed-point multiphysics orchestrator coupling core equilibrium magnetics (Phase 1), pure liquid lithium CPS divertor hydrodynamics (Phase 2 / Paper I), eutectic Pb-17Li breeding-blanket MHD channel flows (Phase 3 / Paper IV), non-insulated REBCO magnet passive quench protection (Phase 4 / Paper II), and vacuum vessel Inconel 718 shear-key pin isotropic von Mises / Tresca structural mechanics (Phase 5 / Paper III v3.0.0). Across the coupled reactor baseline (B<sub>0</sub> = 10 T, I<sub>p</sub> = 8 MA), the fixed-point orchestrator converges to a maximum cross-domain residual of <strong>0.0150% (&lt; 0.10% tolerance)</strong> with Roache spatial Grid Convergence Index <strong>GCI<sub>12</sub> = 0.42% (&lt; 1.0% tolerance)</strong>, 100% energy-mass positivity (T<sub>00</sub> &ge; 0), and 12/12 automated <code>pytest</code> validators passing.
   <div class="keywords"><strong>Keywords:</strong> Multiphysics Fusion Simulation; Verification &amp; Validation; Fixed-Point Orchestrator; Liquid Metal CPS; Blanket MHD; REBCO Quench; Tsai-Wu Structural Reserves.</div>
 </div>
 
@@ -288,14 +288,14 @@ p5_main = f"""
     <tr><td><strong>Phase 2:</strong> Paper I (Li CPS)</td><td>Pure Li, Darcy-evaporation capillary limit (1 mm wick)</td><td>r<sub>p</sub>=25.0 &mu;m, &Delta;P<sub>cap</sub>=28.50 kPa, q&Prime;=8212.8 MW/m<sup>2</sup>, SF=548.6</td><td>1.3e-16</td><td>PASSED</td></tr>
     <tr><td><strong>Phase 3:</strong> Paper IV (MHD)</td><td>Pb-17Li (&mu;=1.35 mPa&middot;s, Martelli 2019)</td><td>Ha=27,216.6, &delta;<sub>H</sub>=3.67 &mu;m, dP/dz=0.9901 / 0.4500 / 0.00367 MPa/m</td><td>0.0000%</td><td>PASSED</td></tr>
     <tr><td><strong>Phase 4:</strong> Paper II (REBCO)</td><td>ARC TF CICC, 0D adiabatic quench ODE</td><td>&tau;<sub>L/R</sub>=2.14 s, T<sub>peak</sub>=191.86 K (&le; 200 K), &epsilon; &isin; [&minus;0.30, +0.35]%</td><td>5.7e-09</td><td>PASSED</td></tr>
-    <tr><td><strong>Phase 5:</strong> Paper III (Vessel)</td><td>Inconel 718 Shear Key Pins</td><td>DAF=1.85, Exact Tsai-Wu FI=0.3674, SRR=1.5969 (Suite: 1.61)</td><td>0.0000%</td><td>PASSED</td></tr>
+    <tr><td><strong>Phase 5:</strong> Paper III (Vessel)</td><td>Inconel 718 Shear Key Pins</td><td>DAF=1.6469, von Mises 647.52 MPa, Tresca 679.95 MPa, FoS 1.4517 / 1.3825 (primary isotropic; legacy Tsai-Wu screening f_TW=0.3442, SRR=1.617)</td><td>0.0000%</td><td>PASSED</td></tr>
   </tbody>
 </table>
 
 <h2>3. Coupled Parametric Sweep Envelope</h2>
 <div class="fig-box">
   {img_tag(r5, "cross_domain_sweep_300dpi.png")}
-  <div class="fig-caption"><strong>Figure 2.</strong> Four-domain coupled verification envelope showing (a) Paper I dryout margin vs. fast-neutron fluence, (b) Paper IV Smolentsev MHD pressure-gradient regimes at Ha = 27,216.6, (c) Paper II REBCO reversible strain window, and (d) Paper III Inconel 718 Tsai-Wu strength reserve ratio vs. halo DAF.</div>
+  <div class="fig-caption"><strong>Figure 2.</strong> Four-domain coupled verification envelope showing (a) Paper I dryout margin vs. fast-neutron fluence, (b) Paper IV Smolentsev MHD pressure-gradient regimes at Ha = 27,216.6, (c) Paper II REBCO reversible strain window, and (d) Paper III Inconel 718 shear-key pin reserves (primary von Mises FoS; legacy Tsai-Wu strength reserve ratio vs. DAF shown for screening comparison).</div>
 </div>
 
 <h2>4. Cross-Paper Consistency &amp; Numerical Quality Assurance</h2>
