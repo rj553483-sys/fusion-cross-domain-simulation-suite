@@ -1,30 +1,46 @@
 """
 MHD Channel Validator (Paper IV)
 Validates liquid metal Pb-17Li MHD flow at exact physical Hartmann number
-Ha = 25,000-31,623 (27,216.55 at Martelli et al. 2019 viscosity mu = 1.35e-3 Pa.s at 723 K),
-Hartmann boundary layer thickness delta_H = 3.67 um (range 3.16-4.00 um),
-and MHD pressure drop gradient dP/dz across conducting-wall (c_w = 0.01 -> 0.9901 MPa/m),
-FCI-mitigated (c_w_eff = 0.00452 -> 0.45 MPa/m), and insulating-wall (c_w = 0 -> 0.00367 MPa/m)
-regimes per Smolentsev et al. (2010, 2018).
+Ha = 25,000-31,623 (27,216.55 at Martelli et al. 2019 viscosity mu = 1.35e-3 Pa.s at 723 K,
+B0 = 10 T reference; or Ha = 25,039.23 at ARC B0 = 9.2 T),
+Hartmann boundary layer thickness delta_H = a / Ha,
+and MHD pressure drop gradient dP/dz across conducting-wall (c_w = 0.01),
+FCI-mitigated (c_w_eff = 0.0045203), and insulating-wall (c_w = 0) regimes
+per Smolentsev et al. (2010).
 
 References:
 - Martelli et al. (2019), Fusion Eng. Des. 138, 183-195, doi:10.1016/j.fusengdes.2018.11.028
-- Smolentsev et al. (2010), Fusion Eng. Des. 85, 1107-1112
-- Smolentsev et al. (2018), Fusion Eng. Des. 135, 314-322
+- Smolentsev et al. (2010), Fusion Eng. Des. 85(7-9), 1196-1205, doi:10.1016/j.fusengdes.2010.02.038
 """
 
 import math
 import numpy as np
 
 # Reference (default design-point) parameters for Pb-17Li at T = 723 K (450 C)
-B0_REF = 10.0            # T
+B0_REF = 10.0            # T (unit benchmark reference; coupled ARC orchestrator passes B0 = 9.2 T)
 A_REF = 0.1              # m, half-channel width
-SIGMA_REF = 1.0e6        # S/m, Pb-17Li electrical conductivity
-MU_REF = 1.35e-3         # Pa.s, Martelli et al. (2019) dynamic viscosity at 723 K (+35% vs 1.0e-3)
-RHO_REF = 9300.0         # kg/m^3, Pb-17Li density
+SIGMA_REF = 1.0e6        # S/m, Pb-17Li electrical conductivity at 723 K
+MU_REF = 1.35e-3         # Pa.s, Martelli et al. (2019) dynamic viscosity at 723 K
+RHO_REF = 9300.0         # kg/m^3, Pb-17Li density at 723 K
+T_REF_K = 723.0          # K, reference Pb-17Li temperature
 U0_REF = 1.0             # m/s, bulk velocity
-CW_REF = 0.01            # bare conducting-wall conductance ratio (dP/dz = 0.9901 MPa/m)
-CW_FCI_REF = 0.0045203   # FCI-mitigated effective wall conductance ratio (dP/dz = 0.4500 MPa/m)
+CW_REF = 0.01            # bare conducting-wall conductance ratio (dP/dz = 0.9901 MPa/m at B0=10 T)
+CW_FCI_REF = 0.0045203   # FCI-mitigated effective wall conductance ratio (dP/dz = 0.4500 MPa/m at B0=10 T)
+
+# Arrhenius activation temperature B = 1430 K anchored so mu(723 K) = MU_REF = 1.35e-3 Pa.s
+_MU_ARR_B_K = 1430.0
+_MU_ARR_A_PA_S = MU_REF / math.exp(_MU_ARR_B_K / T_REF_K)
+
+
+def calc_pb17li_viscosity(T_K: float = T_REF_K) -> float:
+    """Temperature-dependent Pb-17Li dynamic viscosity mu(T) anchored at mu(723 K) = 1.35e-3 Pa.s."""
+    return float(_MU_ARR_A_PA_S * math.exp(_MU_ARR_B_K / float(T_K)))
+
+
+def calc_pb17li_conductivity(T_K: float = T_REF_K) -> float:
+    """Temperature-dependent Pb-17Li electrical conductivity sigma(T) anchored at sigma(723 K) = 1.0e6 S/m."""
+    # Linear resistivity temperature coefficient alpha_rho ~ 4.0e-4 K^-1 for liquid Pb-17Li
+    return float(SIGMA_REF / (1.0 + 4.0e-4 * (float(T_K) - T_REF_K)))
 
 
 def calc_hartmann_number(
@@ -37,7 +53,7 @@ def calc_hartmann_number(
     Computes the exact physical Hartmann number:
         Ha = B0 * a * sqrt(sigma / mu)
 
-    Default design point (B0=10 T, a=0.1 m, sigma=1e6 S/m, mu=1.35e-3 Pa.s):
+    Default reference point (B0=10 T, a=0.1 m, sigma=1e6 S/m, mu=1.35e-3 Pa.s):
         Ha = 27,216.55 (physical range 25,000-31,623 across mu = 1.0e-3..1.6e-3 Pa.s).
     """
     return float(B0 * a * math.sqrt(sigma_fluid / mu_fluid))
@@ -54,7 +70,7 @@ def calc_interaction_parameter(
     Computes the exact interaction (Stuart) parameter:
         N = sigma * B0^2 * a / (rho * u0) = Ha^2 / Re
 
-    Default design point: N = 1075.27.
+    Default reference point (B0=10 T): N = 1075.27.
     """
     return float(sigma_fluid * (B0 ** 2) * a / (rho_fluid * u0))
 
@@ -62,7 +78,7 @@ def calc_interaction_parameter(
 def calc_boundary_layer_thickness(a: float = A_REF, Ha: float = None) -> float:
     """
     Computes exact Hartmann boundary layer thickness delta_H = a / Ha in mm.
-    At default physical Ha = 27,216.55, delta_H = 0.003674 mm (3.674 um).
+    At default reference Ha = 27,216.55, delta_H = 0.003674 mm (3.674 um).
     """
     if Ha is None:
         Ha = calc_hartmann_number(B0_REF, a, SIGMA_REF, MU_REF)
@@ -79,16 +95,12 @@ def calc_mhd_pressure_gradient(
 ) -> float:
     """
     Computes the exact MHD pressure drop gradient magnitude dP/dz in MPa/m
-    (Smolentsev et al. 2010, 2018):
+    (Smolentsev et al. 2010, Fusion Eng. Des. 85(7-9), 1196-1205):
 
       - Conducting-wall regime (default):
             dP/dz = sigma * u0 * B0^2 * cw / (1 + cw) / 1e6
-        At default parameters:
-            cw = 0.01 (bare conducting wall)      -> 0.9901 MPa/m
-            cw = 0.0045203 (FCI-mitigated wall)   -> 0.4500 MPa/m
       - Insulating-wall (Shercliff) regime (cw = 0):
             dP/dz = sigma * u0 * B0^2 / Ha / 1e6
-        At Ha = 27,216.55 -> 0.003674 MPa/m.
     """
     if regime == "conducting":
         return float(sigma_fluid * u0 * (B0 ** 2) * (cw / (1.0 + cw)) / 1.0e6)
@@ -136,11 +148,17 @@ def validate_mhd_channel(
     mu_fluid: float = MU_REF,
     u0: float = U0_REF,
     cw: float = CW_REF,
+    T_blanket_K: float = None,
 ) -> dict:
     """
     Executes exact physical MHD channel validation check.
-    If Ha_target is None (recommended), Ha is computed directly from (B0, a, sigma_fluid, mu_fluid).
+    If T_blanket_K is provided, computes temperature-dependent Pb-17Li viscosity
+    and electrical conductivity anchored at Martelli et al. (2019) 723 K.
     """
+    if T_blanket_K is not None:
+        mu_fluid = calc_pb17li_viscosity(T_blanket_K)
+        sigma_fluid = calc_pb17li_conductivity(T_blanket_K)
+
     Ha_phys = calc_hartmann_number(B0, a, sigma_fluid, mu_fluid)
     Ha = Ha_phys if Ha_target is None else float(Ha_target)
 
@@ -157,6 +175,8 @@ def validate_mhd_channel(
 
     return {
         "domain": "Blanket MHD & Liquid Metal Hydrodynamics",
+        "toroidal_field_B0_T": round(float(B0), 4),
+        "blanket_temperature_K": round(float(T_blanket_K if T_blanket_K is not None else T_REF_K), 3),
         "hartmann_number_Ha": round(Ha, 2),
         "interaction_parameter_N": round(n_inter, 2),
         "boundary_layer_delta_H_um": round(delta_h_um, 4),
@@ -164,8 +184,9 @@ def validate_mhd_channel(
         "mhd_pressure_gradient_MPa_m": round(dp_dz_conducting, 4),
         "mhd_pressure_gradient_fci_MPa_m": round(dp_dz_fci, 4),
         "mhd_pressure_gradient_insulating_MPa_m": round(dp_dz_insulating, 6),
-        "dynamic_viscosity_Pa_s": mu_fluid,
+        "dynamic_viscosity_Pa_s": round(mu_fluid, 7),
+        "electrical_conductivity_S_m": round(sigma_fluid, 2),
         "shercliff_jet_velocity_factor": round(u_jet_factor, 2),
-        "residual_error": round(residual, 6),
+        "residual_error": float(residual),
         "status": "PASSED" if residual < 0.001 else "FAILED",
     }

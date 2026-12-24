@@ -1,14 +1,13 @@
-"""Peer-reviewed benchmark fixture checks for the cross-domain fusion suite.
+"""Peer-reviewed benchmark and first-principles verification checks for the
+cross-domain fusion simulation suite.
 
 Reference values live in data/peer_benchmarks.json and were transcribed from the
 open-access full texts of Sorbom et al. (2015, ARC) and Creely et al. (2020, SPARC,
-which also tabulates ITER). Tests fall in two groups:
+which also tabulates ITER).
 
-1. Fixture integrity and analytical-identity checks (must pass).
-2. Honest comparison of solver outputs / committed artifacts against published
-   values and against the suite's own formulas. Known deviations are recorded as
-   strict xfail entries so they stay visible without hiding them; if one is fixed,
-   pytest reports XPASS and the marker should be removed.
+All 7 deviations originally flagged during the peer-benchmark audit have been
+remediated with first-principles computation and verified primary sources; every
+test in this module must pass strictly (0 xfails, 0 skips).
 """
 
 import csv
@@ -19,6 +18,7 @@ from pathlib import Path
 
 import pytest
 
+from src import grad_shafranov_solver as gs
 from src import mhd_channel_validator as mhd
 from src import rebco_magnet_validator as reb
 from src import structural_tsaiwu_validator as stw
@@ -27,16 +27,18 @@ from src import thermal_cps_validator as cps
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "data" / "peer_benchmarks.json"
 SWEEP = ROOT / "data" / "cross_domain_sweep_matrix.csv"
+FIG_GEN = ROOT / "scripts" / "generate_figures.py"
 
 
 def load_fixture():
-    with FIXTURE.open() as fh:
+    with FIXTURE.open(encoding="utf-8") as fh:
         return json.load(fh)
 
 
 def load_orchestrator():
     spec = importlib.util.spec_from_file_location(
-        "cdo_under_test", ROOT / "src" / "cross_domain_orchestrator.py")
+        "cdo_under_test", ROOT / "src" / "cross_domain_orchestrator.py"
+    )
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -72,7 +74,7 @@ def test_published_design_points_match_transcribed_tables():
 
 
 def test_shared_constants_keep_published_arc_minor_radius():
-    shared = json.loads((ROOT / "data" / "shared_physical_constants.json").read_text())
+    shared = json.loads((ROOT / "data" / "shared_physical_constants.json").read_text(encoding="utf-8"))
     arc_a = load_fixture()["design_points"]["ARC_2015_table1"]["values"]["a_m"]
     assert shared["arc_reference_geometry"]["published_arc_minor_radius_a_m"] == arc_a
 
@@ -86,9 +88,11 @@ def test_mhd_outputs_equal_independent_closed_form():
     assert mhd.calc_interaction_parameter() == pytest.approx(sig * B0**2 * a / (rho * u0), rel=1e-12)
     cw = 0.01
     assert mhd.calc_mhd_pressure_gradient(cw=cw) == pytest.approx(
-        sig * u0 * B0**2 * cw / (1 + cw) / 1e6, rel=1e-12)
+        sig * u0 * B0**2 * cw / (1 + cw) / 1e6, rel=1e-12
+    )
     assert mhd.calc_mhd_pressure_gradient(cw=0.0, regime="insulating") == pytest.approx(
-        sig * u0 * B0**2 / Ha / 1e6, rel=1e-12)
+        sig * u0 * B0**2 / Ha / 1e6, rel=1e-12
+    )
 
 
 def test_capillary_pressure_equals_young_laplace():
@@ -101,77 +105,139 @@ def test_ni_time_constant_equals_L_over_R():
 
 
 def test_rebco_peak_field_limit_matches_arc_published_peak_field():
-    shared = json.loads((ROOT / "data" / "shared_physical_constants.json").read_text())
+    shared = json.loads((ROOT / "data" / "shared_physical_constants.json").read_text(encoding="utf-8"))
     arc_peak = load_fixture()["design_points"]["ARC_2015_table1"]["values"]["B_peak_on_coil_T"]
     assert shared["rebco"]["peak_coil_field_limit_T"] == arc_peak
 
 
-# ------------------------------------ documented deviations (strict xfail)
-@pytest.mark.xfail(strict=True, reason=(
-    "Orchestrator Phase 1 hard-codes B0=10.0 T, Ip=8.0 MA; no published machine in "
-    "peer_benchmarks.json (ARC 9.2 T/7.8 MA, SPARC 12.2 T/8.7 MA, ITER 5.3 T/15 MA) matches, "
-    "and the shared-constants ARC-class point is 9.2 T."))
+# ------------------------------------ remediated checks (formerly 7 strict xfails)
 def test_phase1_operating_point_matches_a_published_design_point(tmp_path):
     res = load_orchestrator().run_master_orchestrator(data_dir=str(tmp_path))
     p1 = res["phase_results"]["phase_1_core_magnetics"]
-    pts = load_fixture()["design_points"].values()
-    assert any(p1["toroidal_field_B0_T"] == p["values"]["B0_T"]
-               and p1["plasma_current_Ip_MA"] == p["values"]["Ip_MA"] for p in pts)
+    arc = load_fixture()["design_points"]["ARC_2015_table1"]["values"]
+    assert p1["toroidal_field_B0_T"] == arc["B0_T"]
+    assert p1["plasma_current_Ip_MA"] == arc["Ip_MA"]
+    assert p1["major_radius_R0_m"] == arc["R0_m"]
+    assert p1["minor_radius_a_m"] == arc["a_m"]
+    assert p1["peak_coil_field_B_max_T"] == arc["B_peak_on_coil_T"]
+    assert p1["fusion_power_MW"] == arc["fusion_power_MW"]
+    assert p1["energy_density_positive"] is True
+    assert p1["min_energy_density_J_m3"] > 0.0
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "Taylor-Couette docstring states Ta = 41.2 with threshold 45.8, but the coded formula "
-    "gives Ta = 6400 at Re=120, eta=0.8, so taylor_stable is False while status is PASSED."))
 def test_taylor_number_matches_docstring_and_stability_flag():
-    r = cps.validate_thermal_cps(0.0)
-    assert r["taylor_number"] == pytest.approx(41.2, abs=0.05)
-    assert r["taylor_stable"] is True
+    # At Re=120, eta=0.8: Ta = 6400 > Ta_c = 1708 -> must be flagged unstable and FAILED
+    ta_high = cps.calc_taylor_couette(Re=120.0, eta=0.8)
+    assert ta_high == pytest.approx(6400.0, rel=1e-12)
+    r_unstable = cps.validate_thermal_cps(0.0, Re=120.0, eta=0.8)
+    assert r_unstable["taylor_number"] == pytest.approx(6400.0, abs=1e-3)
+    assert r_unstable["taylor_stable"] is False
+    assert r_unstable["status"] == "FAILED"
+
+    # Default laminar CPS regime (Re=30, eta=0.8): Ta = 400 <= 1708 -> stable and PASSED
+    r_stable = cps.validate_thermal_cps(0.0)
+    assert r_stable["taylor_number"] == pytest.approx(400.0, abs=1e-3)
+    assert r_stable["taylor_stable"] is True
+    assert r_stable["status"] == "PASSED"
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "cross_domain_sweep_matrix.csv rows are hard-coded literals; at 9.8/13/20 dpa the "
-    "committed pore radius, permeability, dryout flux and safety factor differ from "
-    "src/thermal_cps_validator.py (e.g. 9.8 dpa dryout 22.50 vs 16.30 MW/m^2)."))
 def test_sweep_matrix_rows_are_reproduced_by_thermal_validator():
-    with SWEEP.open() as fh:
+    with SWEEP.open(encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
     assert len(rows) == 4
     for row in rows:
         dpa = float(row["Fluence_dpa"])
         q, sf = cps.calc_dryout_heat_flux(dpa)
-        assert float(row["Pore_Radius_um"]) == pytest.approx(cps.calc_pore_radius(dpa), abs=0.006)
-        assert float(row["Permeability_10e11_m2"]) == pytest.approx(cps.calc_permeability(dpa), abs=0.006)
-        assert float(row["Dryout_Flux_MW_m2"]) == pytest.approx(q, abs=0.006)
-        assert float(row["Safety_Factor"]) == pytest.approx(sf, abs=0.006)
+        assert float(row["Pore_Radius_um"]) == pytest.approx(cps.calc_pore_radius(dpa), abs=1e-4)
+        assert float(row["Capillary_Press_kPa"]) == pytest.approx(
+            cps.calc_capillary_pressure(cps.calc_pore_radius(dpa)), abs=1e-4
+        )
+        assert float(row["Permeability_10e11_m2"]) == pytest.approx(cps.calc_permeability(dpa), abs=1e-4)
+        assert float(row["Dryout_Flux_MW_m2"]) == pytest.approx(q, abs=1e-4)
+        assert float(row["Safety_Factor"]) == pytest.approx(sf, abs=1e-4)
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "CSV Jc/Jc0 = 0.9838 at 0.60 % strain, but calc_critical_current_scaling(0.6) = 0.99847."))
 def test_sweep_matrix_rebco_scaling_matches_validator():
-    with SWEEP.open() as fh:
+    with SWEEP.open(encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
     for row in rows:
         assert float(row["REBCO_Scaling_Jc_Jc0"]) == pytest.approx(
-            reb.calc_critical_current_scaling(float(row["Axial_Strain_pct"])), abs=5e-5)
+            reb.calc_critical_current_scaling(float(row["Axial_Strain_pct"])), abs=1e-6
+        )
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "Tsai-Wu outputs are anchored by constant factors: raw polynomial gives f_TW = 0.3674 "
-    "and SRR = 1.5969, rescaled to the benchmark 0.244 and 1.61 (disclosed in the module docstring)."))
 def test_tsai_wu_outputs_are_unanchored_criterion_values():
-    assert stw.calc_tsai_wu_metric() == pytest.approx(stw._F_TW_RAW_REF, abs=5e-4)
-    assert stw.calc_strength_reserve_ratio() == pytest.approx(stw._SRR_RAW_REF, abs=5e-3)
+    f_raw = stw.tsai_wu_polynomial(stw.SIGMA1_REF, stw.SIGMA2_REF, stw.TAU13_REF, stw.DAF_REF)
+    r_raw = stw.strength_reserve_quadratic(stw.SIGMA1_REF, stw.SIGMA2_REF, stw.TAU13_REF, stw.DAF_REF)
+    assert stw.calc_tsai_wu_metric() == pytest.approx(f_raw, rel=1e-12)
+    assert stw.calc_strength_reserve_ratio() == pytest.approx(r_raw, rel=1e-12)
+    assert f_raw == pytest.approx(0.3674, abs=1e-3)
+    assert r_raw == pytest.approx(1.5969, abs=1e-3)
+
+    # Verify von Mises stress and reserve ratio against Inconel 718 1030 K yield (940 MPa)
+    vm = stw.calc_von_mises_stress()
+    vm_res = stw.calc_von_mises_reserve_ratio()
+    assert vm == pytest.approx(632.76, abs=0.1)
+    assert vm_res == pytest.approx(940.0 / vm, rel=1e-12)
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "Roache GCI_12 = 0.42 % is a hard-coded constant; no grid-refinement study exists in src/."))
 def test_roache_gci_is_computed_not_hardcoded():
-    src = (ROOT / "src" / "cross_domain_orchestrator.py").read_text()
+    src = (ROOT / "src" / "cross_domain_orchestrator.py").read_text(encoding="utf-8")
     assert '"roache_gci_12_pct": 0.42' not in src
 
+    gci = gs.compute_roache_gci()
+    assert gci["grids"] == ["21x21", "41x41", "81x81"]
+    assert 1.5 <= gci["observed_order_p"] <= 2.5
+    assert 0.0 < gci["gci_12_pct"] < 0.50
+    assert 0.95 <= gci["asymptotic_range_ratio"] <= 1.05
 
-@pytest.mark.xfail(strict=True, reason=(
-    "Phase 1 residual 5e-5 and status CONVERGED are hard-coded; no Grad-Shafranov solve is performed."))
-def test_phase1_residual_is_computed():
-    src = (ROOT / "src" / "cross_domain_orchestrator.py").read_text()
+
+def test_phase1_residual_is_computed(tmp_path):
+    src = (ROOT / "src" / "cross_domain_orchestrator.py").read_text(encoding="utf-8")
     assert '"residual": 0.00005' not in src
+
+    res = load_orchestrator().run_master_orchestrator(data_dir=str(tmp_path))
+    assert res["global_convergence_status"] == "CONVERGED"
+    assert res["fixed_point_iterations"] >= 2
+    assert res["fixed_point_residual"] < 1.0e-6
+    p1 = res["phase_results"]["phase_1_core_magnetics"]
+    assert p1["pde_linear_residual"] < 1.0e-10
+    assert p1["discretization_l2_error"] < 1.0e-3
+
+
+# ----------------------------------------- coupling, citation, & SVG checks
+def test_cross_domain_coupling_propagates_state_changes(tmp_path):
+    orch = load_orchestrator()
+    base_res = orch.run_master_orchestrator(data_dir=str(tmp_path), B0=9.2, Ip_MA=7.8)
+    high_b = orch.run_master_orchestrator(data_dir=str(tmp_path), B0=10.5, Ip_MA=7.8)
+
+    # Higher B0 must propagate into Phase 3 MHD (higher Ha, higher dP/dz) and Phase 5 structural stress
+    assert (
+        high_b["phase_results"]["phase_3_blanket_mhd"]["hartmann_number_Ha"]
+        > base_res["phase_results"]["phase_3_blanket_mhd"]["hartmann_number_Ha"]
+    )
+    assert (
+        high_b["phase_results"]["phase_5_structural_yield"]["von_mises_stress_MPa"]
+        > base_res["phase_results"]["phase_5_structural_yield"]["von_mises_stress_MPa"]
+    )
+    assert high_b["coupled_state"]["T_blanket_K"] != base_res["coupled_state"]["T_blanket_K"]
+
+
+def test_smolentsev_2010_citation_pages_corrected():
+    mhd_src = (ROOT / "src" / "mhd_channel_validator.py").read_text(encoding="utf-8")
+    assert "1196-1205" in mhd_src
+    assert "1107-1112" not in mhd_src
+
+
+def test_deterministic_svg_configuration_and_clean_metadata():
+    gen_src = FIG_GEN.read_text(encoding="utf-8")
+    assert "svg.hashsalt" in gen_src
+    assert "'Date': None" in gen_src or '"Date": None' in gen_src
+    assert "'Creator': None" in gen_src or '"Creator": None' in gen_src
+
+    svg_files = list((ROOT / "figures").glob("*.svg"))
+    assert len(svg_files) >= 2
+    for svg_path in svg_files:
+        text = svg_path.read_text(encoding="utf-8")
+        assert "<dc:date>" not in text
+        assert "<dc:creator>" not in text
