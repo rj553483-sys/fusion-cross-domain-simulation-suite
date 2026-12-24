@@ -23,4 +23,4 @@ jobs:
         run: |
           python -m src.cross_domain_orchestrator
           python -c "import json; data=json.load(open('data/master_system_verification.json')); assert data['global_convergence_status']=='CONVERGED'; print('CI/CD Verification Passed')"
-          pytest -v
+          python -m pytest -v
