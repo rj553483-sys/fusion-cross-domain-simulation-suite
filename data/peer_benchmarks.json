@@ -1,0 +1,109 @@
+{
+  "schema": "peer_benchmarks",
+  "schema_version": "v1.0.0",
+  "compiled": "2026-12-24",
+  "compiled_by": "Peer-benchmark audit for Jacob James Rasmussen (ORCID 0009-0009-7084-6523)",
+  "provenance_policy": "Every numeric value below was transcribed from the cited primary source (open-access PDF text extracted with pdftotext) or is an exact analytical identity. Bibliographic metadata was checked against the Crossref REST API. Nothing is estimated or invented. Items that could not be checked against the primary source are listed under 'not_verified' and are NOT used as pass/fail references.",
+  "sources": {
+    "ARC_SORBOM_2015": {
+      "citation": "Sorbom, B.N. et al. (2015). ARC: A compact, high-field, fusion nuclear science facility and demonstration power plant with demountable magnets. Fusion Engineering and Design 100, 378-405.",
+      "doi": "10.1016/j.fusengdes.2015.07.008",
+      "open_access_copy": "https://arxiv.org/abs/1409.3540",
+      "verified_via": "Crossref metadata + arXiv:1409.3540v2 full text (Table 1 and abstract)"
+    },
+    "SPARC_CREELY_2020": {
+      "citation": "Creely, A.J. et al. (2020). Overview of the SPARC tokamak. Journal of Plasma Physics 86(5), 865860502.",
+      "doi": "10.1017/S0022377820001257",
+      "open_access_copy": "https://eprints.whiterose.ac.uk/166980/1/overview_of_the_sparc_tokamak.pdf",
+      "verified_via": "Crossref metadata + published PDF (abstract and Table 1, SPARC and ITER columns)"
+    },
+    "PROCESS_KOVARI_2014": {
+      "citation": "Kovari, M., Kemp, R., Lux, H., Knight, P. (2014). \"PROCESS\": A systems code for fusion power plants - Part 1: Physics. Fusion Engineering and Design 89(12), 3054-3069.",
+      "doi": "10.1016/j.fusengdes.2014.09.018",
+      "verified_via": "Crossref metadata (bibliographic only)"
+    },
+    "PROCESS_KOVARI_2016": {
+      "citation": "Kovari, M., Fox, F., Harrington, C., Kembleton, R. (2016). \"PROCESS\": A systems code for fusion power plants - Part 2: Engineering. Fusion Engineering and Design 104, 9-20.",
+      "doi": "10.1016/j.fusengdes.2016.01.007",
+      "open_access_copy": "https://arxiv.org/abs/1601.06147",
+      "verified_via": "Crossref metadata + arXiv full text (bibliographic/scope only)"
+    },
+    "SMOLENTSEV_2010": {
+      "citation": "Smolentsev, S., Moreau, R., Buhler, L., Mistrangelo, C. (2010). MHD thermofluid issues of liquid-metal blankets: Phenomena and advances. Fusion Engineering and Design 85(7-9), 1196-1205.",
+      "doi": "10.1016/j.fusengdes.2010.02.038",
+      "verified_via": "Crossref metadata (bibliographic only; note the MHD validator docstring cites pages 1107-1112, which does not match Crossref 1196-1205)"
+    },
+    "MARTELLI_2019": {
+      "citation": "Martelli, D., Venturini, A., Utili, M. (2019). Literature review of lead-lithium thermophysical properties. Fusion Engineering and Design 138, 183-195.",
+      "doi": "10.1016/j.fusengdes.2018.11.028",
+      "verified_via": "Crossref metadata + abstract (bibliographic only; full text not openly accessible during this audit)"
+    },
+    "FUSE_MENEGHINI_2024": {
+      "citation": "Meneghini, O. et al. (2024). FUSE (Fusion Synthesis Engine): A Next Generation Framework for Integrated Design of Fusion Pilot Plants. arXiv:2409.05894 (preprint).",
+      "doi": null,
+      "open_access_copy": "https://arxiv.org/abs/2409.05894",
+      "verified_via": "arXiv metadata + full text (validation: flux-matching transport on a DIII-D database of N = 6571 time-slices)"
+    }
+  },
+  "design_points": {
+    "ARC_2015_table1": {
+      "source": "ARC_SORBOM_2015",
+      "location": "Table 1 (Design Parameter table)",
+      "values": {
+        "fusion_power_MW": 525,
+        "R0_m": 3.3,
+        "a_m": 1.13,
+        "elongation_kappa": 1.84,
+        "B0_T": 9.2,
+        "B_peak_on_coil_T": 23,
+        "Ip_MA": 7.8,
+        "neutron_wall_loading_Pf_over_Sb_MW_m2": 2.5
+      },
+      "abstract_note": "The abstract of the same paper states 'a minor radius of 1.1 m'; Table 1 lists 1.13 m. Both are recorded as published."
+    },
+    "SPARC_V2_2020_table1": {
+      "source": "SPARC_CREELY_2020",
+      "location": "Table 1, SPARC column (and abstract)",
+      "values": {
+        "R0_m": 1.85,
+        "a_m": 0.57,
+        "B0_T": 12.2,
+        "Ip_MA": 8.7,
+        "elongation_kappa_sep": 1.97,
+        "projected_fusion_power_MW": 140,
+        "projected_Q": 11
+      }
+    },
+    "ITER_as_listed_in_SPARC_2020_table1": {
+      "source": "SPARC_CREELY_2020",
+      "location": "Table 1, ITER column",
+      "values": {
+        "R0_m": 6.2,
+        "a_m": 2,
+        "B0_T": 5.3,
+        "Ip_MA": 15,
+        "elongation_kappa_sep": 1.85
+      }
+    }
+  },
+  "analytical_identities": {
+    "hartmann_number": "Ha = B0 * a * sqrt(sigma / mu)",
+    "hartmann_layer": "delta_H = a / Ha",
+    "stuart_number": "N = sigma * B0^2 * a / (rho * u0)",
+    "conducting_wall_pressure_gradient": "dp/dz = sigma * u0 * B0^2 * c_w / (1 + c_w)",
+    "insulating_wall_hartmann_pressure_gradient": "dp/dz = sigma * u0 * B0^2 / Ha",
+    "young_laplace_capillary_pressure": "dP = 2 * gamma * cos(theta) / r_p",
+    "ni_coil_lr_time_constant": "tau = L / (R_normal + R_contact)",
+    "note": "These are definitions/closed-form limits used to check that solver outputs equal independently recomputed values; they are not experimental data."
+  },
+  "suite_operating_point_observed": {
+    "note": "Recorded from src/cross_domain_orchestrator.py phase 1 and data/shared_physical_constants.json at commit fd5fe55. The orchestrator's Phase 1 (B0 = 10.0 T, Ip = 8.0 MA) is hard-coded and does not match any published machine in this file, nor the 9.2 T implemented ARC-class point in the shared constants.",
+    "orchestrator_phase1_B0_T": 10,
+    "orchestrator_phase1_Ip_MA": 8
+  },
+  "not_verified": [
+    "Martelli et al. (2019) viscosity correlation coefficients (A = 1.87e-4 Pa.s, B = 1430 K) stored in data/shared_physical_constants.json: primary text not accessible; internally consistent with mu(723 K) = 1.35e-3 Pa.s but not confirmed against the paper.",
+    "Smolentsev et al. (2018), Fusion Eng. Des. 135, 314-322: cited in the MHD validator; not checked in this audit.",
+    "EU-DEMO reference parameters: not transcribed in this audit."
+  ]
+}
