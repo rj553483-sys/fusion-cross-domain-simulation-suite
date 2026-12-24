@@ -14,7 +14,7 @@ The **Master Cross-Domain Fusion Simulation Suite** delivers an open-science, pr
 
 1. **Phase 1: Core Equilibrium Magnetics & Transport** — Grad-Shafranov equilibrium solvers and 1D transport codes outputting magnetic flux surfaces and parallel heat flux q_parallel.
 2. **Phase 2: PFC Hydrodynamics & Liquid CPS (Paper I)** — Taylor-Couette stability (Ta <= 45.8), Young-Laplace capillary retention Delta P_cap, Carman-Kozeny hydraulic permeability collapse K(dpa), and critical dryout heat flux q''_dryout.
-3. **Phase 3: Liquid Metal Blanket MHD (Paper IV)** — 3D Navier-Stokes-Maxwell liquid lead-lithium (Pb-17Li) flows at Ha ~ 10^4 (benchmark Ha = 500), Hartmann boundary layer thinning delta_H = 0.20 mm, MHD pressure drop dP/dz = 0.45 MPa/m, and Shercliff side-wall jets U_jet = 15 U0.
+3. **Phase 3: Liquid Metal Blanket MHD (Paper IV)** — 3D Navier-Stokes-Maxwell liquid lead-lithium (Pb-17Li, Martelli et al. 2019 viscosity mu = 1.35e-3 Pa.s at 723 K) flows at exact physical Ha = 27,216.6 (range 25,000-31,623), Hartmann boundary layer delta_H = 3.67 um (range 3.16-4.00 um), and MHD pressure drop dP/dz = 0.9901 MPa/m (bare conducting wall c_w = 0.01) vs. 0.45 MPa/m (FCI-mitigated c_w_eff = 0.00452) vs. 0.00367 MPa/m (insulating-wall Shercliff limit) per Smolentsev et al. (2010, 2018).
 4. **Phase 4: Transient Disruptions & REBCO Magnet Protection (Paper II)** — Unmitigated halo current quenches (I_halo = 1.8 MA) coupled to non-insulated (NI) REBCO tape stacks with turn-to-turn contact resistivity rho_ct = 15.0 uOhm.cm2, characteristic time constant tau_L/R = 1.0-3.0 s, and peak hotspot T_max <= 200 K.
 5. **Phase 5: Vacuum Vessel Structural Yield & Reserves (Paper III)** — Inconel 718 keyway shear pins under asymmetric n=1 halo forces (DAF = 1.85) evaluated via the 3D anisotropic Tsai-Wu failure criterion f_TW = 0.244 <= 1.0, establishing a Strength Reserve Ratio SRR = 1.61.
 
@@ -38,7 +38,7 @@ fusion-cross-domain-simulation-suite/
 │   ├── thermal_cps_validator.py         # Validates Paper I Taylor-Couette & CPS dryout
 │   ├── rebco_magnet_validator.py        # Validates Paper II REBCO strain Jc & NI coil L/R
 │   ├── structural_tsaiwu_validator.py   # Validates Paper III 3D Tsai-Wu yield f_TW <= 1.0
-│   └── mhd_channel_validator.py         # Validates Paper IV Hartmann Ha=500 & dP/dz=0.45 MPa/m
+│   └── mhd_channel_validator.py         # Validates Paper IV physical Ha=25,000-31,623 & conducting/FCI/insulating dP/dz
 ├── data/
 │   ├── cross_domain_sweep_matrix.csv    # Unified multi-parameter verification dataset
 │   └── master_system_verification.json  # Global convergence status & residual tolerances (< 0.1%)

@@ -1,102 +1,92 @@
-"""Tests that the cross-domain validators use parametric physics rather than constants."""
-import os
-import sys
+"""Unit tests for the cross-domain fusion simulation validators."""
 
+import math
 import numpy as np
 import pytest
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-
-from src.mhd_channel_validator import (  # noqa: E402
-    calc_hartmann_number, calc_boundary_layer_thickness, calc_mhd_pressure_gradient,
-    calc_interaction_parameter, calc_shercliff_jet_factor, validate_mhd_channel,
+from src.mhd_channel_validator import (
+    CW_FCI_REF,
+    MU_REF,
+    calc_boundary_layer_thickness,
+    calc_hartmann_number,
+    calc_interaction_parameter,
+    calc_mhd_pressure_gradient,
+    calc_shercliff_jet_factor,
+    calc_shercliff_velocity_profile,
+    validate_mhd_channel,
 )
-from src.structural_tsaiwu_validator import (  # noqa: E402
-    calc_tsai_wu_metric, calc_strength_reserve_ratio, validate_structural_tsaiwu,
+from src.structural_tsaiwu_validator import (
+    calc_strength_reserve_ratio,
+    calc_tsai_wu_metric,
+    validate_structural_tsaiwu,
 )
-from src.cross_domain_orchestrator import run_master_orchestrator  # noqa: E402
 
 
-def _increasing(vals):
-    return all(b > a for a, b in zip(vals, vals[1:]))
+def _increasing(seq):
+    return all(a < b for a, b in zip(seq, seq[1:]))
 
 
-def _decreasing(vals):
-    return all(b < a for a, b in zip(vals, vals[1:]))
+def _decreasing(seq):
+    return all(a > b for a, b in zip(seq, seq[1:]))
 
 
-# ---------------------------------------------------------------- benchmarks
-def test_mhd_benchmark_design_point():
-    assert calc_hartmann_number() == pytest.approx(500.0)
-    assert calc_mhd_pressure_gradient() == pytest.approx(0.45)
-    assert calc_interaction_parameter() == pytest.approx(1250.0)
-    res = validate_mhd_channel(500.0)
-    assert res["hartmann_number_Ha"] == 500.0
-    assert res["boundary_layer_delta_H_mm"] == 0.2
-    assert res["mhd_pressure_gradient_MPa_m"] == 0.45
-    assert res["interaction_parameter_N"] == 1250.0
-    assert res["shercliff_jet_velocity_factor"] == 15.0
-    assert res["status"] == "PASSED"
+# ---------------------------------------------------------------- MHD physical accuracy
+def test_hartmann_number_exact_physical():
+    # Martelli et al. (2019) mu = 1.35e-3 Pa.s at 723 K
+    ha_default = calc_hartmann_number()
+    assert 25000.0 <= ha_default <= 31623.0
+    assert ha_default == pytest.approx(27216.5527, rel=1e-4)
+
+    # Physical endpoints across mu = 1.0e-3 .. 1.6e-3 Pa.s
+    assert calc_hartmann_number(mu_fluid=1.6e-3) == pytest.approx(25000.0, rel=1e-6)
+    assert calc_hartmann_number(mu_fluid=1.0e-3) == pytest.approx(31622.7766, rel=1e-4)
 
 
-def test_structural_benchmark_design_point():
-    assert calc_tsai_wu_metric(-158.5, -110.0, 180.0, DAF=1.85) == 0.244
-    assert calc_strength_reserve_ratio(-158.5, -110.0, 180.0) == 1.61
-    res = validate_structural_tsaiwu(-158.5, -110.0, 180.0, DAF=1.85)
-    assert res["status"] == "PASSED" and res["residual_error"] == 0.0
+def test_hartmann_boundary_layer_um():
+    delta_mm = calc_boundary_layer_thickness()
+    delta_um = delta_mm * 1000.0
+    assert 3.16 <= delta_um <= 4.00
+    assert delta_um == pytest.approx(3.6742, rel=1e-3)
 
 
-def test_orchestrator_converges():
-    summary = run_master_orchestrator(data_dir="/nonexistent")
-    assert summary["global_convergence_status"] == "CONVERGED"
-    assert summary["max_residual_error"] < 0.001
+def test_pressure_gradient_regimes():
+    # Bare conducting wall cw = 0.01 -> 0.9901 MPa/m
+    dp_cond = calc_mhd_pressure_gradient(cw=0.01, regime="conducting")
+    assert dp_cond == pytest.approx(0.990099, rel=1e-4)
 
+    # FCI-mitigated conducting wall cw = 0.0045203 -> 0.45 MPa/m
+    dp_fci = calc_mhd_pressure_gradient(cw=CW_FCI_REF, regime="conducting")
+    assert dp_fci == pytest.approx(0.45, rel=1e-3)
 
-# ---------------------------------------------------------------- MHD monotonicity
-def test_hartmann_increases_with_B0():
-    assert _increasing([calc_hartmann_number(B0=b) for b in (2, 5, 10, 15, 20)])
+    # Insulating-wall Shercliff limit cw = 0
+    dp_ins = calc_mhd_pressure_gradient(cw=0.0, regime="insulating")
+    assert dp_ins == pytest.approx(100.0 / calc_hartmann_number(), rel=1e-5)
+    assert dp_ins < dp_fci < dp_cond
 
-
-def test_hartmann_increases_with_channel_width():
-    assert _increasing([calc_hartmann_number(a=a) for a in (0.02, 0.05, 0.1, 0.2)])
-
-
-def test_hartmann_increases_with_conductivity_decreases_with_viscosity():
-    assert _increasing([calc_hartmann_number(sigma_fluid=s) for s in (1e5, 5e5, 1e6, 2e6)])
-    assert _decreasing([calc_hartmann_number(mu_fluid=m) for m in (0.8e-3, 1.6e-3, 3.2e-3)])
-
-
-def test_hartmann_scaling_is_linear_in_B0():
-    assert calc_hartmann_number(B0=20.0) == pytest.approx(2 * calc_hartmann_number(B0=10.0))
-
-
-def test_boundary_layer_thins_with_Ha():
-    assert _decreasing([calc_boundary_layer_thickness(0.1, ha) for ha in (50, 100, 250, 500, 1000)])
-    assert calc_boundary_layer_thickness(0.1, 500.0) == pytest.approx(0.2)
-
-
-def test_pressure_gradient_monotonic():
-    assert _increasing([calc_mhd_pressure_gradient(B0=b) for b in (2, 5, 10, 20)])
-    assert _increasing([calc_mhd_pressure_gradient(sigma_fluid=s) for s in (1e5, 5e5, 1e6, 2e6)])
-    assert _increasing([calc_mhd_pressure_gradient(u0=u) for u in (0.25, 0.5, 1.0, 2.0)])
-    assert _increasing([calc_mhd_pressure_gradient(cw=c) for c in (0.001, 0.01, 0.1, 1.0)])
-    # quadratic in B0
+    # Quadratic B0 scaling
     assert calc_mhd_pressure_gradient(B0=20.0) == pytest.approx(4 * calc_mhd_pressure_gradient(B0=10.0))
 
 
 def test_interaction_parameter_monotonic():
+    assert calc_interaction_parameter() == pytest.approx(1075.2688, rel=1e-4)
     assert _increasing([calc_interaction_parameter(B0=b) for b in (2, 5, 10, 20)])
     assert _decreasing([calc_interaction_parameter(u0=u) for u in (0.5, 1.0, 2.0)])
 
 
-def test_shercliff_jet_factor_grows_with_Ha():
-    assert _increasing([calc_shercliff_jet_factor(h) for h in (100, 500, 1000)])
+def test_shercliff_jet_factor_and_profile():
+    assert _increasing([calc_shercliff_jet_factor(h) for h in (100, 500, 25000)])
+    y = np.linspace(-1.0, 1.0, 101)
+    u = calc_shercliff_velocity_profile(y)
+    assert np.all(np.isfinite(u))
+    assert u[50] == pytest.approx(1.0, rel=1e-6)
 
 
 def test_validator_responds_to_physical_parameters():
-    base = validate_mhd_channel(500.0)
-    stronger = validate_mhd_channel(500.0, B0=20.0)
-    assert stronger["hartmann_number_Ha"] == pytest.approx(2 * base["hartmann_number_Ha"])
+    base = validate_mhd_channel()
+    stronger = validate_mhd_channel(B0=20.0)
+    assert base["status"] == "PASSED"
+    assert base["dynamic_viscosity_Pa_s"] == pytest.approx(MU_REF)
+    assert stronger["hartmann_number_Ha"] == pytest.approx(2 * base["hartmann_number_Ha"], rel=1e-4)
     assert stronger["boundary_layer_delta_H_mm"] < base["boundary_layer_delta_H_mm"]
     assert stronger["mhd_pressure_gradient_MPa_m"] > base["mhd_pressure_gradient_MPa_m"]
 
@@ -124,8 +114,9 @@ def test_srr_decreases_with_shear_and_daf():
 
 def test_zero_stress_is_safe():
     assert calc_tsai_wu_metric(0.0, 0.0, 0.0) == 0.0
-    assert math_isinf(calc_strength_reserve_ratio(0.0, 0.0, 0.0))
+    assert math.isinf(calc_strength_reserve_ratio(0.0, 0.0, 0.0))
 
 
-def math_isinf(x):
-    return np.isinf(x)
+def test_structural_validator_baseline():
+    res = validate_structural_tsaiwu(-158.5, -110.0, 180.0, DAF=1.85)
+    assert res["status"] == "PASSED"

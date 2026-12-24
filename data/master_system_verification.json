@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-10-29 05:03:12",
+  "timestamp": "2026-12-23 23:31:16",
   "suite_name": "Unified Multi-Physics Cross-Domain Simulation Suite",
   "global_convergence_status": "CONVERGED",
   "max_residual_error": 0.00015,
@@ -29,11 +29,15 @@
     },
     "phase_3_blanket_mhd": {
       "domain": "Blanket MHD & Liquid Metal Hydrodynamics",
-      "hartmann_number_Ha": 500.0,
-      "interaction_parameter_N": 1250.0,
-      "boundary_layer_delta_H_mm": 0.2,
-      "mhd_pressure_gradient_MPa_m": 0.45,
-      "shercliff_jet_velocity_factor": 15.0,
+      "hartmann_number_Ha": 27216.55,
+      "interaction_parameter_N": 1075.27,
+      "boundary_layer_delta_H_um": 3.6742,
+      "boundary_layer_delta_H_mm": 0.003674,
+      "mhd_pressure_gradient_MPa_m": 0.9901,
+      "mhd_pressure_gradient_fci_MPa_m": 0.45,
+      "mhd_pressure_gradient_insulating_MPa_m": 0.003674,
+      "dynamic_viscosity_Pa_s": 0.00135,
+      "shercliff_jet_velocity_factor": 110.53,
       "residual_error": 0.0,
       "status": "PASSED"
     },
