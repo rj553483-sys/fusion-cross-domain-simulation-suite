@@ -5,6 +5,10 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+
+# Deterministic SVG output: stable element IDs across runs (matplotlib >= 3.x)
+matplotlib.rcParams['svg.hashsalt'] = 'fusion-cross-domain-simulation-suite'
+SVG_METADATA = {'Date': None, 'Creator': None}
 import matplotlib.patches as mpatches
 import numpy as np
 
@@ -72,7 +76,7 @@ ax.text(6.6, 0.22, 'Fixed-Point Multiphysics Convergence Loop (max residual = 0.
 
 plt.tight_layout()
 fig.savefig(os.path.join(FIG_DIR, 'cross_domain_pipeline_300dpi.png'), dpi=300)
-fig.savefig(os.path.join(FIG_DIR, 'cross_domain_pipeline_vector.svg'))
+fig.savefig(os.path.join(FIG_DIR, 'cross_domain_pipeline_vector.svg'), metadata=SVG_METADATA)
 plt.close(fig)
 
 # FIGURE 2: 4-Panel Coupled Cross-Domain Sweep Verification
@@ -134,6 +138,6 @@ fig.suptitle('Unified Multi-Physics Suite: Cross-Domain Verification Envelope (4
              fontsize=13.0, fontweight='bold', y=1.01)
 plt.tight_layout()
 fig.savefig(os.path.join(FIG_DIR, 'cross_domain_sweep_300dpi.png'), dpi=300)
-fig.savefig(os.path.join(FIG_DIR, 'cross_domain_sweep_vector.svg'))
+fig.savefig(os.path.join(FIG_DIR, 'cross_domain_sweep_vector.svg'), metadata=SVG_METADATA)
 plt.close(fig)
 print("Suite OK")
