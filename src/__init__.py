@@ -5,9 +5,8 @@ Targeted for Fusion Engineering and Design
 Author: Jacob James Rasmussen (ORCID: 0009-0009-7084-6523)
 """
 
-__version__ = "2.3.0"
+__version__ = "2.3.1"
 __author__ = "Jacob James Rasmussen"
-__email__ = "jrasmussen38@student.cvtc.edu"
 
 from .grad_shafranov_solver import solve_solovev_equilibrium, compute_roache_gci
 from .thermal_cps_validator import validate_thermal_cps

@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.3.1 — 2026-12-24 (Batch 2 checklist)
+
+- Added a body-prose scope caveat explaining the Figure 2 phrase "Unanchored First-Principles Solvers" and the legacy Tsai-Wu screening values. Confirmed the Executive Summary baseline is B0 = 9.2 T (no 9.27 remains). Fixed light code backgrounds that hid repository names in the dark Section 4 table header. Added REPRODUCIBILITY.md, LICENSE-CC-BY-4.0.txt, and a README Scope & Limitations box.
+
+
 ## Unreleased — 2026-12-24 (Phase 5 aligned with Paper III v3.0.0; cross-repo MHD operating-point note)
 
 ### Changed

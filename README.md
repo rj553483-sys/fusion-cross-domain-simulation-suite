@@ -1,11 +1,18 @@
 # Unified Multi-Physics Cross-Domain Fusion Simulation Suite (Papers I–IV)
 
+## Scope & Limitations
+
+> **(a) Claim tested:** whether the coupled 5-phase fixed-point orchestrator (core Grad–Shafranov equilibrium, Paper I liquid-Li CPS, Paper IV Pb-17Li MHD, Paper II REBCO quench, Paper III vessel pins) converges at the ARC Table 1 baseline (B0 = 9.2 T) and reproduces the per-phase solver metrics recorded in `data/master_system_verification.json`.  
+> **(b) Not proven:** this is reduced-order 0D/1D screening plus a 2D finite-difference Grad–Shafranov equilibrium, not a 3D FEM/CFD/MHD simulation and not an experimental validation; the legacy Tsai–Wu values are screening comparisons only, and "unanchored" means no post-hoc rescaling, not experimental anchoring.  
+> **(c) Would falsify it:** a failure of fixed-point convergence or of the test suite, a 3-grid GCI12 above the 1.0% threshold, or experimental / 3D-code results at the ARC operating point that disagree with the reported phase metrics beyond their stated tolerances.  
+
+
 ![Convergence](https://img.shields.io/badge/Orchestrator-CONVERGED%20(4%20iters)-0f766e)
 ![GCI](https://img.shields.io/badge/Roache%20GCI__12-0.0853%25%20(3--grid)-1d4ed8)
 ![Tests](https://img.shields.io/badge/pytest-48%2F48%20passing-0f766e)
 ![ORCID](https://img.shields.io/badge/ORCID-0009--0009--7084--6523-475569)
 [![CI](https://github.com/rj553483-sys/fusion-cross-domain-simulation-suite/actions/workflows/python-test.yml/badge.svg)](https://github.com/rj553483-sys/fusion-cross-domain-simulation-suite/actions/workflows/python-test.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610714.svg)](https://doi.org/10.5281/zenodo.25610714)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25604781.svg)](https://doi.org/10.5281/zenodo.25604781)
 
 **Author:** Jacob J. Rasmussen (ORCID: `0009-0009-7084-6523`)
 **Affiliation:** Jacob J. Rasmussen — Independent Researcher, Wisconsin, USA
@@ -121,4 +128,4 @@ python3 scripts/build_docs.py                 # Rebuild docs/*.pdf deliverables 
 ## Artifact Policy & Licensing
 - **Generated binaries:** compiled `docs/*.pdf` deliverables and 300-DPI `figures/*_300dpi.png` figures are intentionally not tracked in git (see `.gitignore`). They are generated locally from source.
 - **Licensing:** MIT for code (`LICENSE`); CC BY 4.0 for manuscript prose, tables and figures.
-- **Citation:** see `CITATION.cff` (ORCID `0009-0009-7084-6523`). Zenodo DOI: [`10.5281/zenodo.25610714`](https://doi.org/10.5281/zenodo.25610714) (concept DOI [`10.5281/zenodo.25604781`](https://doi.org/10.5281/zenodo.25604781)).
+- **Citation:** see `CITATION.cff` (ORCID `0009-0009-7084-6523`). Zenodo concept DOI: [`10.5281/zenodo.25604781`](https://doi.org/10.5281/zenodo.25604781) (concept DOI [`10.5281/zenodo.25604781`](https://doi.org/10.5281/zenodo.25604781)).

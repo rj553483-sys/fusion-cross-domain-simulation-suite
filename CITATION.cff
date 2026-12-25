@@ -4,16 +4,17 @@ authors:
   - family-names: "Rasmussen"
     given-names: "Jacob James"
     orcid: "https://orcid.org/0009-0009-7084-6523"
+    affiliation: "Independent Researcher, Wisconsin, USA"
 title: "fusion-cross-domain-simulation-suite"
-version: "2.3.0"
+version: "2.3.1"
 date-released: "2026-12-24"
 license: MIT
 repository-code: "https://github.com/rj553483-sys/fusion-cross-domain-simulation-suite"
-doi: "10.5281/zenodo.25610714"
+doi: "10.5281/zenodo.25604781"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25610714"
-    description: "Zenodo archive of version 2.3.0 (this version)"
+    value: "10.5281/zenodo.25612164"
+    description: "Zenodo archive of the previous version 2.3.0"
   - type: doi
     value: "10.5281/zenodo.25604781"
     description: "Zenodo concept DOI (all versions)"

@@ -195,6 +195,11 @@ code {
   padding: 1pt 3pt;
   border-radius: 2px;
 }
+th code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
 """
 
 def img_tag(repo, fname):
@@ -299,6 +304,7 @@ p5_main = f"""
 </div>
 
 <h2>4. Cross-Paper Consistency &amp; Numerical Quality Assurance</h2>
+<p><strong>Scope Caveat &mdash; &ldquo;Unanchored First-Principles Solvers&rdquo; and Legacy Tsai&ndash;Wu Screening:</strong> The Figure&nbsp;2 title phrase &ldquo;Unanchored First-Principles Solvers&rdquo; means that the plotted metrics are evaluated directly from the implemented reduced-order solvers and the cited ARC Table&nbsp;1 inputs, without post-hoc rescaling to a target published value (the earlier artificial <code>0.244</code>/<code>1.61</code> structural anchors were removed). It does <strong>not</strong> mean that the suite is experimentally validated, and it does not upgrade the reduced-order 0D/1D models (plus the 2D Grad&ndash;Shafranov equilibrium) into 3D FEM/CFD/MHD simulations. For Phase&nbsp;5, the primary structural acceptance metrics are the isotropic von Mises and Tresca factors of safety aligned with Paper&nbsp;III v3.0.0 (FoS = 1.4517 / 1.3825). The legacy Tsai&ndash;Wu values (f<sub>TW</sub> = 0.3442, SRR = 1.617) are reported only as a screening comparison for an isotropic Inconel&nbsp;718 pin and are not the acceptance criterion.</p>
 <p><strong>Fluid Inventory Separation:</strong> Phase 2 (pure liquid Li divertor CPS) and Phase 3 (eutectic Pb-17Li breeding blanket) maintain completely isolated thermophysical modules so surface tension and viscosity updates never cross-contaminate.</p>
 <p><strong>Grid Convergence &amp; Positivity:</strong> Three-level mesh refinement (21&times;21, 41&times;41, 81&times;81) yields Roache GCI<sub>12</sub> = 0.0853% (observed order p = 1.9546, asymptotic range ratio 1.002), well below the 1.0% ASME V&amp;V 20 verification threshold [1]. Electromagnetic stress-energy positivity T<sub>00</sub> = &frac12;(&varepsilon;<sub>0</sub>E<sup>2</sup> + &mu;<sub>0</sub><sup>&minus;1</sup>B<sup>2</sup>) &ge; 0 is enforced at every handshake.</p>
 
